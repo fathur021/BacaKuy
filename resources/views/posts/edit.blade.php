@@ -26,7 +26,7 @@
                             @enderror
                         </div>
 
-                        <div class="mb-4">
+                        <div class="mb-4">      
                             <label for="slug" class="block font-medium text-sm text-gray-700">Slug <span class="text-gray-400">(opsional)</span></label>
                             <input id="slug" name="slug" type="text"
                                    value="{{ old('slug', $post->slug) }}"
@@ -114,5 +114,6 @@
                 </div>
             </div>
         </div>
+        
     </div>
 </x-app-layout>

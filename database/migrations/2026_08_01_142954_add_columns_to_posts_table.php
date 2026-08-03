@@ -12,7 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('posts', function (Blueprint $table) {
-             // Semua kolom baru dibuat nullable dulu
+            // Semua kolom baru dibuat nullable dulu
+            $table->foreignId('category_id')->nullable()->after('id')->constrained()->cascadeOnDelete();
             $table->string('slug')->nullable()->after('title');
             $table->string('image')->nullable()->after('content');
             $table->enum('status', ['draft', 'publish'])->default('draft')->after('image');
