@@ -1,19 +1,19 @@
-<?php // Tag pembuka PHP, wajib di setiap file PHP
+<?php
+
+// Tag pembuka PHP, wajib di setiap file PHP
 
 // Namespace = "alamat lengkap" file ini di dalam project Laravel.
 // Semua model harus memakai App\Models sesuai lokasi foldernya (app/Models).
+
 namespace App\Models;
 
 // Import PostFactory, dipakai oleh trait HasFactory supaya model tahu factory
 // mana yang digunakan (untuk membuat data post percobaan).
 use Database\Factories\PostFactory;
-
 // Import trait HasFactory, memberi "kemampuan" Post::factory() ke model ini.
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-
 // Import kelas dasar Model. Semua model di Laravel harus turunan (extends) dari ini.
 use Illuminate\Database\Eloquent\Model;
-
 // Import BelongsTo = jenis relasi "post milik satu kategori" (sisi kebalikan dari hasMany).
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -30,6 +30,9 @@ class Post extends Model
     // Kolom selain daftar ini akan DIABAIKAN (tidak ikut tersimpan).
     // Ini bentuk pengamanan Laravel dari mass assignment.
     protected $fillable = [
+        // >>> [TAMBAH] id pemilik post ini
+        'user_id',
+        // <<< [TAMBAH]
         'title',          // kolom judul post
         'slug',           // versi judul untuk URL, contoh "cara-belajar-laravel"
         'content',        // isi konten post
@@ -58,6 +61,13 @@ class Post extends Model
     {
         return $this->belongsTo(Category::class);
     }
+
+    // >>> [TAMBAH] RELASI: post MILIK satu user (penulis)
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+    // <<< [TAMBAH]
 
     // Contoh pemakaian:
     // $post = Post::find(1);

@@ -1,59 +1,138 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="https://img.shields.io/badge/Laravel-12-red" alt="Laravel 12">
+  <img src="https://img.shields.io/badge/PHP-8.2+-blue" alt="PHP 8.2+">
+  <img src="https://img.shields.io/badge/DB-SQLite-green" alt="SQLite">
 </p>
 
-## About Laravel
+# BacaKuy
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**BacaKuy** adalah platform blog sederhana untuk menulis, mengelola, dan berbagi artikel. Dibangun dengan Laravel 12, Tailwind CSS, dan SQLite.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Untuk Publik (tanpa login)
+- Halaman beranda dengan artikel terbaru & daftar kategori
+- Halaman detail artikel (`/articles/{post}`) — hanya menampilkan artikel **publish**
+- Halaman kategori berisi daftar artikel publish di kategori tersebut
 
-## Learning Laravel
+### Untuk Pengguna Terdaftar
+- Dashboard admin dengan kartu statistik (total/publish/draft post, kategori)
+- CRUD **Post** (tambah, lihat, edit, hapus) + upload gambar
+- CRUD **Kategori**
+- Setiap pengguna **hanya bisa melihat/mengelola post miliknya sendiri** (post orang lain = 403)
+- Profil pengguna (edit nama/email, ubah password, hapus akun)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Teknologi
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- [Laravel 12](https://laravel.com) — framework PHP
+- [Laravel Breeze](https://laravel.com/docs/12.x/starter-kits) — autentikasi (login, register, verified email)
+- [Tailwind CSS](https://tailwindcss.com) v3 — styling
+- [SQLite](https://www.sqlite.org) — database
 
-## Laravel Sponsors
+## Persyaratan
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- PHP 8.2+
+- Composer
+- Node.js & npm
 
-### Premium Partners
+## Instalasi
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+1. **Clone repository**
 
-## Contributing
+   ```bash
+   git clone <url-repo> BacaKuy
+   cd BacaKuy
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+2. **Install dependency PHP & JS**
 
-## Code of Conduct
+   ```bash
+   composer install
+   npm install
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+3. **Konfigurasi environment**
 
-## Security Vulnerabilities
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   Pastikan di `.env`:
 
-## License
+   ```env
+   APP_NAME=BacaKuy
+   DB_CONNECTION=sqlite
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+4. **Buat database & jalankan migrasi**
+
+   ```bash
+   php -r "touch('database/database.sqlite');"
+   php artisan migrate
+   ```
+
+5. **Buat symlink storage (untuk gambar upload)**
+
+   ```bash
+   php artisan storage:link
+   ```
+
+6. **Build asset frontend**
+
+   ```bash
+   npm run build
+   ```
+
+7. **Jalankan server**
+
+   ```bash
+   php artisan serve
+   ```
+
+   Buka `http://localhost:8000`.
+
+## Akun
+
+Daftar lewat tombol **Register** di halaman beranda, atau buat via tinker:
+
+```bash
+php artisan tinker --execute "App\Models\User::create(['name' => 'Nama', 'email' => 'email@example.com', 'password' => bcrypt('password')]);"
+```
+
+## Route Utama
+
+| Method | URI                    | Nama               | Akses  | Keterangan                    |
+|--------|------------------------|--------------------|--------|-------------------------------|
+| GET    | `/`                    | —                  | publik | Beranda                       |
+| GET    | `/articles/{post}`     | `articles.show`    | publik | Detail artikel (publish saja) |
+| GET    | `/categories/{category}` | `categories.show` | publik | Artikel per kategori          |
+| GET    | `/dashboard`           | `dashboard`        | auth   | Dashboard admin               |
+| GET/POST | `/posts` ...         | `posts.*`          | auth   | CRUD post (punya sendiri)     |
+| GET/POST | `/categories` ...    | `categories.*`     | auth   | CRUD kategori                 |
+
+## Struktur Folder Utama
+
+```
+app/
+├── Http/Controllers/
+│   ├── ArticleController.php      # halaman artikel publik
+│   ├── CategoryController.php     # CRUD & halaman kategori
+│   ├── DashboardController.php    # dashboard admin
+│   ├── PostController.php         # CRUD post (hanya milik sendiri)
+│   └── WelcomeController.php      # halaman beranda
+├── Models/Post.php, Category.php
+└── View/Components/PublicLayout.php
+
+resources/views/
+├── welcome.blade.php              # beranda
+├── articles/show.blade.php        # detail artikel publik
+├── layouts/                       # app, public, sidebar, topbar, guest
+├── posts/                         # index, create, edit, show (admin)
+├── categories/                    # index, create, edit, show (publik)
+└── dashboard.blade.php            # dashboard admin
+```
+
+## Lisensi
+
+Proyek ini dibangun untuk keperluan pembelajaran dan bebas dimodifikasi.

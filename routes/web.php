@@ -1,32 +1,26 @@
 <?php
 
+use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
-use App\Models\Category;
-use App\Models\Post;
+use App\Http\Controllers\WelcomeController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    $posts = Post::with('category')
-        ->where('status', 'publish')
-        ->orderByDesc('published_at')
-        ->orderByDesc('created_at')
-        ->take(6)
-        ->get();
+Route::get('/', WelcomeController::class);
 
-    $categories = Category::withCount('posts')->get();
+Route::get('/dashboard', DashboardController::class)
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard');
 
-    return view('welcome', compact('posts', 'categories'));
-});
-
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/articles/{post}', [ArticleController::class, 'show'])->name('articles.show');
+Route::get('/categories/{category}', [CategoryController::class, 'show'])->name('categories.show');
 
 Route::middleware('auth')->group(function () {
-    Route::resource('posts', PostController::class);
-    Route::resource('categories', CategoryController::class);
+    Route::resource('posts', PostController::class)->except(['show']);
+    Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');
+    Route::resource('categories', CategoryController::class)->except(['show']);
 });
 
 Route::middleware('auth')->group(function () {

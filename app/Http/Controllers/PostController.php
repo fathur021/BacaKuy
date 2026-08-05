@@ -2,19 +2,17 @@
 
 // Namespace = "alamat" kelas ini di dalam project Laravel.
 // File controller harus ditaruh sesuai namespace-nya: app/Http/Controllers/
+
 namespace App\Http\Controllers;
 
 // Import model Post, supaya bisa dipakai tanpa menulis App\Models\Post setiap saat
-use App\Models\Post;
-
-// Import model Category, untuk mengirim daftar kategori ke form (dropdown).
 use App\Models\Category;
-
+// Import model Category, untuk mengirim daftar kategori ke form (dropdown).
+use App\Models\Post;
 // Import class Request, untuk menerima data dari form (mis. isian title & content)
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-
 
 // Controller = tempat logika CRUD. Route akan memanggil method di kelas ini.
 class PostController extends Controller
@@ -26,7 +24,9 @@ class PostController extends Controller
     public function index()
     {
         // Ambil semua post, urutkan dari yang terbaru (latest), lalu bagi per halaman (10 data/halaman)
-        $posts = Post::latest()->paginate(10);
+        // >>> [TAMBAH] hanya tampilkan post milik user yang sedang login
+        $posts = Post::where('user_id', auth()->id())->latest()->paginate(10);
+        // <<< [TAMBAH]
 
         // Kirim data $posts ke view, lalu tampilkan halaman posts/index.blade.php
         // compact('posts') = singkatan dari ['posts' => $posts]
@@ -65,12 +65,15 @@ class PostController extends Controller
             'category_id' => 'required|exists:categories,id',
         ]);
 
-         $validate['slug'] = $validate['slug'] ?? Str::slug($validate['title']);
+        // >>> [TAMBAH] isi user_id dengan id user yang login (penulis post)
+        $validate['user_id'] = auth()->id();
+        // <<< [TAMBAH]
 
-         if($request->hasFile('image')){
+        $validate['slug'] = $validate['slug'] ?? Str::slug($validate['title']);
+
+        if ($request->hasFile('image')) {
             $validate['image'] = $request->file('image')->store('posts', 'public');
-         }
-
+        }
 
         // Simpan data yang sudah tervalidasi ke tabel posts.
         // Post::create() membaca kolom yang terdaftar di $fillable pada model.
@@ -87,6 +90,10 @@ class PostController extends Controller
      */
     public function show(Post $post)
     {
+        // >>> [TAMBAH] admin hanya boleh lihat post miliknya sendiri, selain itu 403 Forbidden
+        abort_unless($post->user_id === auth()->id(), 403);
+        // <<< [TAMBAH]
+
         // $post sudah otomatis terisi data dari database
         // (route model binding: ID di URL dipakai untuk mencari Post).
         // Kirim $post ke view, lalu tampilkan halaman posts/show.blade.php
@@ -99,6 +106,10 @@ class PostController extends Controller
      */
     public function edit(Post $post)
     {
+        // >>> [TAMBAH] hanya pemilik post yang bisa membuka form edit
+        abort_unless($post->user_id === auth()->id(), 403);
+        // <<< [TAMBAH]
+
         // Sama seperti show: $post otomatis terisi data post yang akan diedit.
         // Ambil semua kategori untuk dropdown di form edit.
         $categories = Category::all();
@@ -113,15 +124,19 @@ class PostController extends Controller
      */
     public function update(Request $request, Post $post)
     {
+        // >>> [TAMBAH] hanya pemilik post yang bisa menyimpan perubahan
+        abort_unless($post->user_id === auth()->id(), 403);
+        // <<< [TAMBAH]
+
         // Validasi data dari form edit sebelum disimpan
         $validate = $request->validate([
             'title' => 'required',
-            'slug'  => 'nullable|unique:posts,slug,' . $post->id,
+            'slug' => 'nullable|unique:posts,slug,'.$post->id,
             'content' => 'required',
-            'image'        => 'nullable|image|max:2048',
-            'status'       => 'required|in:draft,publish',
+            'image' => 'nullable|image|max:2048',
+            'status' => 'required|in:draft,publish',
             'published_at' => 'nullable|date',
-            'category_id'  => 'required|exists:categories,id',
+            'category_id' => 'required|exists:categories,id',
         ]);
 
         $validate['slug'] = $validate['slug'] ?? Str::slug($validate['title']);
@@ -152,7 +167,11 @@ class PostController extends Controller
      */
     public function destroy(Post $post)
     {
-        if($post->image && Storage::disk('public')->exists($post->image)) {
+        // >>> [TAMBAH] hanya pemilik post yang bisa menghapus
+        abort_unless($post->user_id === auth()->id(), 403);
+        // <<< [TAMBAH]
+
+        if ($post->image && Storage::disk('public')->exists($post->image)) {
             Storage::disk('public')->delete($post->image);
         }
         // Hapus baris post yang bersangkutan dari database

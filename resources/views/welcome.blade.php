@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="mulionode - Platform blog sederhana untuk menulis dan berbagi artikel.">
+    <meta name="description" content="BacaKuy - Platform blog sederhana untuk menulis dan berbagi artikel.">
 
-    <title>{{ config('app.name', 'mulionode') }}</title>
+    <title>{{ config('app.name', 'BacaKuy') }}</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800&display=swap" rel="stylesheet" />
@@ -18,12 +18,8 @@
     <header class="sticky top-0 z-50 border-b border-gray-200 bg-white/90 backdrop-blur">
         <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
             <a href="{{ url('/') }}" class="flex items-center gap-2">
-                <svg class="h-7 w-7 text-indigo-600" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                    <path d="M19.875 6.27a2.225 2.225 0 0 1 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033" />
-                    <path d="M9 16v-8l3 5l3 -5v8" />
-                </svg>
-                <span class="text-xl font-medium tracking-wider">mulio<span class="font-extrabold text-indigo-600">node</span></span>
+                <x-book-logo class="h-7 w-7 text-indigo-600" />
+                <span class="text-xl font-medium tracking-wider">Baca<span class="font-extrabold text-indigo-600">Kuy</span></span>
             </a>
 
             <nav class="hidden items-center gap-6 md:flex">
@@ -69,7 +65,7 @@
                 </h1>
 
                 <p class="mt-6 text-lg leading-relaxed text-gray-300">
-                    mulionode membantu kamu menulis artikel dengan rapi, mengelompokkannya ke dalam kategori,
+                    BacaKuy membantu kamu menulis artikel dengan rapi, mengelompokkannya ke dalam kategori,
                     dan mempublikasikannya dalam hitungan detik. Cukup daftar dan mulai menulis.
                 </p>
 
@@ -170,7 +166,7 @@
                                 {{ Str::limit(strip_tags($post->content), 150) }}
                             </p>
 
-                            <a href="{{ route('posts.show', $post) }}" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 hover:text-indigo-500">
+                            <a href="{{ route('articles.show', $post) }}" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 hover:text-indigo-500">
                                 Baca selengkapnya
                                 <span aria-hidden="true">&rarr;</span>
                             </a>
@@ -236,12 +232,8 @@
         <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
             <div class="flex flex-col items-center justify-between gap-6 sm:flex-row">
                 <a href="{{ url('/') }}" class="flex items-center gap-2">
-                    <svg class="h-7 w-7 text-indigo-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                        <path d="M19.875 6.27a2.225 2.225 0 0 1 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033" />
-                        <path d="M9 16v-8l3 5l3 -5v8" />
-                    </svg>
-                    <span class="text-xl font-medium tracking-wider text-white">mulio<span class="font-extrabold text-indigo-400">node</span></span>
+                    <x-book-logo class="h-7 w-7 text-indigo-400" />
+                    <span class="text-xl font-medium tracking-wider text-white">Baca<span class="font-extrabold text-indigo-400">Kuy</span></span>
                 </a>
 
                 <nav class="flex items-center gap-6">
@@ -252,7 +244,7 @@
             </div>
 
             <div class="mt-8 border-t border-gray-800 pt-8 text-center text-sm text-gray-500">
-                &copy; {{ date('Y') }} {{ config('app.name', 'mulionode') }}. Dibuat dengan Laravel.
+                &copy; {{ date('Y') }} {{ config('app.name', 'BacaKuy') }}. Dibuat dengan Laravel.
             </div>
         </div>
     </footer>

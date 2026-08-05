@@ -1,11 +1,11 @@
 <?php
 
 // Namespace = "alamat" kelas ini di dalam project Laravel.
+
 namespace App\Http\Controllers;
 
 // Import model Category, supaya bisa dipakai di seluruh method
 use App\Models\Category;
-
 // Import class Request, untuk menerima data dari form
 use Illuminate\Http\Request;
 
@@ -57,13 +57,18 @@ class CategoryController extends Controller
     }
 
     /**
-     * SHOW — Menampilkan detail satu kategori.
+     * SHOW — Menampilkan detail satu kategori untuk publik.
      * URL: GET /categories/{category}
      */
     public function show(Category $category)
     {
-        // $category otomatis terisi data dari database (route model binding)
-        return view('categories.show', compact('category'));
+        $posts = $category->posts()
+            ->where('status', 'publish')
+            ->orderByDesc('published_at')
+            ->orderByDesc('created_at')
+            ->get();
+
+        return view('categories.show', compact('category', 'posts'));
     }
 
     /**
@@ -87,7 +92,7 @@ class CategoryController extends Controller
         // kategori yang sedang diedit ini (supaya tidak error saat slug tidak diubah).
         $validate = $request->validate([
             'name' => 'required|max:255',
-            'slug' => 'required|unique:categories,slug,' . $category->id,
+            'slug' => 'required|unique:categories,slug,'.$category->id,
         ]);
 
         // Simpan perubahan ke baris kategori yang sama
