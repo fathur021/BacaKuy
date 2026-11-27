@@ -19,7 +19,7 @@ class CategoryController extends Controller
     public function index()
     {
         // Ambil semua kategori, urutkan dari yang terbaru, lalu bagi per halaman (10 data/halaman)
-        $categories = Category::latest()->paginate(10);
+        $categories = Category::withCount('posts')->latest()->paginate(10);
 
         // Kirim data $categories ke view categories/index.blade.php
         return view('categories.index', compact('categories'));

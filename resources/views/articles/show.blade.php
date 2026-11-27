@@ -1,37 +1,158 @@
 <x-public-layout :title="$post->title">
 
-    <article class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
-        <div class="mb-6 flex flex-wrap items-center gap-3 text-sm text-gray-500">
-            <a href="{{ url('/') }}" class="font-medium text-indigo-600 hover:text-indigo-500">
-                &larr; Kembali ke Beranda
+    @php
+        $publishedAt = ($post->published_at ?? $post->created_at)?->format('d M Y');
+        $authorName = $post->user?->name ?? 'Tim BacaKuy';
+    @endphp
+
+    <section class="mx-auto w-full max-w-[1360px] px-margin-mobile py-space-xl lg:px-margin">
+        <div class="flex flex-wrap items-center justify-between gap-space-sm">
+            <a href="{{ url('/') }}" class="inline-flex items-center gap-space-xs rounded border border-surface-variant px-space-md py-space-xs text-[11px] font-bold uppercase tracking-wider text-on-surface-variant transition hover:border-secondary hover:text-secondary">
+                <span class="material-symbols-outlined text-base">arrow_back</span>
+                Kembali ke Beranda
             </a>
-        </div>
-
-        <h1 class="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-            {{ $post->title }}
-        </h1>
-
-        <div class="mt-4 flex flex-wrap items-center gap-3 text-sm text-gray-500">
-            @if ($post->category)
-                <a href="{{ url('/#kategori') }}" class="rounded-full bg-indigo-100 px-2.5 py-1 font-semibold text-indigo-700">
-                    {{ $post->category->name }}
-                </a>
-            @endif
-
-            <span>
-                {{ ($post->published_at ?? $post->created_at)->format('d M Y') }}
+            <span class="text-[11px] font-bold uppercase tracking-widest text-outline">
+                Arsip BacaKuy &bull; {{ $publishedAt }}
             </span>
         </div>
 
-        @if ($post->image)
-            <div class="mt-8 overflow-hidden rounded-lg border border-gray-200">
-                <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}" class="h-full w-full object-cover">
-            </div>
-        @endif
+        <div class="mt-space-lg grid grid-cols-1 items-start gap-space-xl lg:grid-cols-12">
+            {{-- ===== KONTEN UTAMA ===== --}}
+            <article class="lg:col-span-8">
+                <div class="mb-space-sm flex items-center gap-space-sm">
+                    @if ($post->category)
+                        <a href="{{ route('categories.show', $post->category) }}" class="text-[11px] font-bold uppercase tracking-wider text-secondary transition hover:underline">
+                            {{ $post->category->name }}
+                        </a>
+                    @endif
+                    <span class="h-px w-16 bg-secondary"></span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-outline">Liputan</span>
+                </div>
 
-        <div class="mt-8 max-w-none text-lg leading-relaxed text-gray-800">
-            {!! $post->content !!}
+                <h1 class="font-headline text-4xl leading-[1.1] text-primary sm:text-5xl lg:text-6xl">
+                    {{ $post->title }}
+                </h1>
+
+                <div class="mt-space-md flex flex-wrap items-center gap-x-space-md gap-y-space-xs border-y border-surface-variant py-space-sm text-[11px] uppercase tracking-wider text-on-surface-variant">
+                    <span class="font-bold text-on-surface">Oleh {{ $authorName }}</span>
+                    @if ($post->user)
+                        <a href="{{ route('authors.show', $post->user) }}" class="font-bold text-secondary transition hover:underline">
+                            Profil penulis
+                        </a>
+                    @endif
+                    <span>&bull;</span>
+                    <span>{{ $publishedAt }}</span>
+                    <span>&bull;</span>
+                    <span>BacaKuy</span>
+                </div>
+
+                @if ($post->image)
+                    <div class="mt-space-lg overflow-hidden rounded bg-surface-container shadow-sm">
+                        <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}" class="h-full w-full object-cover">
+                    </div>
+                @endif
+
+                <div class="mt-space-lg font-headline text-lg leading-loose text-on-surface [&_blockquote]:my-space-md [&_blockquote]:border-l-2 [&_blockquote]:border-secondary [&_blockquote]:pl-space-md [&_blockquote]:italic [&_blockquote]:text-primary [&_h2]:mb-space-sm [&_h2]:mt-space-lg [&_h2]:font-headline [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-primary [&_h3]:mt-space-md [&_h3]:font-headline [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-primary [&_img]:my-space-md [&_img]:w-full [&_img]:rounded [&_ol]:mb-space-md [&_ol]:list-decimal [&_ol]:pl-space-lg [&_p]:mb-space-md [&_ul]:mb-space-md [&_ul]:list-disc [&_ul]:pl-space-lg">
+                    {!! $post->content !!}
+                </div>
+
+                <div class="mt-space-xl flex flex-wrap items-center justify-between gap-space-md rounded bg-surface-container-low p-space-md shadow-sm">
+                    <div class="flex items-center gap-space-sm">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded bg-primary font-headline text-sm font-bold text-on-primary">
+                            {{ strtoupper(substr($authorName, 0, 1)) }}
+                        </span>
+                        <div>
+                            <span class="block text-xs font-bold text-primary">{{ $authorName }}</span>
+                            <span class="block text-[10px] uppercase tracking-wider text-outline">Penulis BacaKuy</span>
+                        </div>
+                    </div>
+                    <span class="flex items-center gap-space-xs text-[10px] font-bold uppercase tracking-wider text-outline">
+                        <span class="material-symbols-outlined text-base text-secondary">link</span>
+                        Bagikan artikel ini
+                    </span>
+                </div>
+
+                {{-- ===== RUANG KOMENTAR CONTOH ===== --}}
+                <section class="mt-space-xl">
+                    <div class="mb-space-md flex items-end justify-between gap-space-md border-b border-surface-variant pb-space-xs">
+                        <h2 class="font-headline text-2xl font-bold text-primary">Ruang Diskusi</h2>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-outline">Contoh Tampilan</span>
+                    </div>
+
+                    <div class="rounded bg-surface-container-lowest p-space-md shadow-sm">
+                        <div class="flex gap-space-sm">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-primary-container font-headline text-xs font-bold text-on-primary">AR</span>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-space-sm">
+                                    <span class="text-xs font-bold text-primary">Andi R.</span>
+                                    <span class="text-[10px] text-outline">2 jam lalu</span>
+                                </div>
+                                <p class="mt-space-xs text-sm leading-relaxed text-on-surface-variant">
+                                    Analisis yang tajam. Sorilan soal dampak kebijakan ini membantu pembaca memahami konteksnya.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-space-sm rounded bg-surface-container p-space-md text-xs leading-relaxed text-on-surface-variant">
+                        Kolom komentar akan aktif ketika data komentar tersedia. Saat ini BacaKuy hanya menampilkan contoh tampilan diskusi.
+                    </div>
+                </section>
+
+                <div class="mt-space-xl flex flex-wrap items-center justify-between gap-space-sm border-t border-surface-variant pt-space-md">
+                    <a href="{{ url('/') }}" class="inline-flex items-center gap-space-xs rounded border border-secondary px-space-md py-space-xs text-[11px] font-bold uppercase tracking-wider text-secondary transition hover:bg-secondary hover:text-on-secondary">
+                        <span class="material-symbols-outlined text-base">arrow_back</span>
+                        Kembali ke Beranda
+                    </a>
+                    <span class="text-[10px] uppercase tracking-wider text-outline">BacaKuy &bull; Jurnalisme Independen</span>
+                </div>
+            </article>
+
+            {{-- ===== SIDEBAR TERKAIT ===== --}}
+            <aside class="space-y-space-lg lg:col-span-4">
+                <div class="rounded bg-surface-container-low p-space-md shadow-sm">
+                    <div class="mb-space-md flex items-center justify-between border-b border-surface-variant pb-space-xs">
+                        <h2 class="font-headline text-xl font-bold text-primary">Artikel Terkait</h2>
+                        <span class="material-symbols-outlined text-lg text-secondary">history_edu</span>
+                    </div>
+                    <ol class="space-y-space-md">
+                        @forelse ($related->take(4) as $index => $item)
+                            <li class="flex items-start gap-space-sm">
+                                <span class="w-6 shrink-0 font-headline text-xl font-bold leading-none text-secondary">
+                                    {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
+                                </span>
+                                <div>
+                                    <a href="{{ route('articles.show', $item) }}" class="block text-sm font-bold leading-snug text-primary transition hover:text-secondary">
+                                        {{ $item->title }}
+                                    </a>
+                                    <span class="mt-1 block text-[10px] uppercase tracking-wider text-outline">
+                                        {{ $item->category?->name ?? 'Berita' }} &bull;
+                                        {{ ($item->published_at ?? $item->created_at)?->format('d M Y') }}
+                                    </span>
+                                </div>
+                            </li>
+                        @empty
+                            <li class="text-xs text-on-surface-variant">
+                                Belum ada artikel terkait. Tulisan baru akan muncul di sini setelah dipublikasikan.
+                            </li>
+                        @endforelse
+                    </ol>
+                </div>
+
+                @if ($post->category)
+                    <div class="rounded bg-primary p-space-md shadow-md text-on-primary">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-secondary-container">Kanal Berita</span>
+                        <p class="mt-space-xs font-headline text-base font-bold leading-snug">
+                            {{ $post->category->name }}
+                        </p>
+                        <a href="{{ route('categories.show', $post->category) }}" class="mt-space-md inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-secondary-container hover:underline">
+                            Lihat arsip kanal
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                @endif
+            </aside>
         </div>
-    </article>
+    </section>
 
 </x-public-layout>

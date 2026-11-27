@@ -4,71 +4,149 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="description" content="BacaKuy - portal berita digital dengan jurnalisme independen dan mendalam.">
 
     <title>{{ $title ?? config('app.name', 'BacaKuy') }}</title>
 
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="font-sans antialiased bg-gray-50 text-gray-900">
+<body class="bg-background font-sans text-on-surface antialiased">
 
-    {{-- ===== NAVBAR ===== --}}
-    <header class="sticky top-0 z-50 border-b border-gray-200 bg-white/90 backdrop-blur">
-        <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-            <a href="{{ url('/') }}" class="flex items-center gap-2">
-                <x-book-logo class="h-7 w-7 text-indigo-600" />
-                <span class="text-xl font-medium tracking-wider">Baca<span class="font-extrabold text-indigo-600">Kuy</span></span>
-            </a>
+    {{-- ===== HEADER ===== --}}
+    <header class="fixed top-0 z-50 w-full bg-background/95 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-md">
+        <div class="mx-auto flex h-44 max-w-[1360px] flex-col justify-between px-margin-mobile lg:px-margin">
 
-            <nav class="hidden items-center gap-6 md:flex">
-                <a href="{{ url('/#beranda') }}" class="text-sm font-medium text-gray-600 transition hover:text-gray-900">Beranda</a>
-                <a href="{{ url('/#artikel') }}" class="text-sm font-medium text-gray-600 transition hover:text-gray-900">Artikel</a>
-                <a href="{{ url('/#kategori') }}" class="text-sm font-medium text-gray-600 transition hover:text-gray-900">Kategori</a>
+            {{-- Meta atas --}}
+            <div class="flex h-8 items-center justify-between text-[11px] uppercase tracking-wider text-on-surface-variant">
+                <div class="flex items-center gap-space-sm">
+                    <span>Edisi Nasional</span>
+                    <span>&bull;</span>
+                    <span>{{ now()->translatedFormat('l, d F Y') }}</span>
+                    <span class="hidden sm:inline">&bull;</span>
+                    <span class="hidden font-semibold text-on-surface sm:inline">Kurs USD/IDR 15.620</span>
+                </div>
+                <div class="hidden items-center gap-space-md sm:flex">
+                    <span>E-Paper</span>
+                    <span>Arsip Digital</span>
+                    <span>Newsletter</span>
+                </div>
+            </div>
+
+            {{-- Brand dan akses --}}
+            <div class="flex h-16 items-center justify-between gap-space-md">
+                <a href="{{ url('/') }}" class="flex items-center gap-space-md">
+                    <x-book-logo class="h-8 w-8 text-primary" />
+                    <span class="hidden flex-col md:flex">
+                        <span class="font-headline text-xl font-bold leading-none tracking-tight text-primary">BacaKuy</span>
+                        <span class="mt-1 text-[10px] uppercase tracking-widest text-on-surface-variant">Harian Jurnalisme Independen</span>
+                    </span>
+                </a>
+
+                <div class="flex items-center gap-space-md">
+                    <form action="{{ route('search') }}" method="GET" class="flex items-center gap-space-xs rounded bg-surface-container px-space-md py-space-xs text-xs text-on-surface-variant transition hover:bg-surface-container-high hover:text-on-surface">
+                        <button type="submit" aria-label="Cari berita">
+                            <span class="material-symbols-outlined text-base">search</span>
+                        </button>
+                        <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari Berita, Arsip, Opini..." class="hidden w-40 bg-transparent text-xs text-on-surface placeholder:text-on-surface-variant focus:outline-none sm:block">
+                    </form>
+
+                    @auth
+                        <a href="{{ route('dashboard') }}" class="text-xs font-semibold text-on-surface-variant transition hover:text-on-surface">Dashboard</a>
+                    @else
+                        @if (Route::has('login'))
+                            <a href="{{ route('login') }}" class="text-xs font-semibold text-on-surface-variant transition hover:text-on-surface">Masuk</a>
+                        @endif
+                        @if (Route::has('register'))
+                            <a href="{{ route('register') }}" class="rounded bg-secondary px-space-md py-space-xs text-xs font-bold text-on-secondary shadow-[0_1px_4px_rgba(181,36,46,0.2)] transition hover:bg-on-secondary-container">
+                                Langganan / Daftar
+                            </a>
+                        @endif
+                    @endauth
+                </div>
+            </div>
+
+            {{-- Navigasi kanal --}}
+            <nav class="flex h-10 items-center gap-space-lg overflow-x-auto whitespace-nowrap">
+                <a href="{{ url('/') }}" class="text-[11px] font-bold uppercase tracking-wider text-secondary">Beranda</a>
+                @forelse ($categories ?? [] as $category)
+                    <a href="{{ route('categories.show', $category) }}" class="text-[11px] uppercase tracking-wider text-on-surface-variant transition hover:text-on-surface">
+                        {{ $category->name }}
+                    </a>
+                @empty
+                    @foreach (['Nasional', 'Internasional', 'Politik', 'Ekonomi', 'Teknologi', 'Olahraga', 'Pendidikan', 'Hiburan'] as $channel)
+                        <a href="{{ url('/#kategori') }}" class="text-[11px] uppercase tracking-wider text-on-surface-variant transition hover:text-on-surface">{{ $channel }}</a>
+                    @endforeach
+                @endforelse
             </nav>
 
-            <div class="flex items-center gap-3">
-                @auth
-                    <a href="{{ url('/dashboard') }}" class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500">
-                        Dashboard
-                    </a>
-                @else
-                    @if (Route::has('login'))
-                        <a href="{{ route('login') }}" class="text-sm font-medium text-gray-600 transition hover:text-gray-900">Log in</a>
-                    @endif
-                    @if (Route::has('register'))
-                        <a href="{{ route('register') }}" class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500">
-                            Register
-                        </a>
-                    @endif
-                @endauth
+            {{-- Kilas berita --}}
+            <div class="flex h-10 items-center gap-space-sm rounded bg-surface-container-low px-space-md">
+                <span class="flex shrink-0 items-center gap-space-xs text-[11px] font-bold uppercase tracking-wider text-secondary">
+                    <span class="h-2 w-2 animate-pulse rounded-full bg-secondary"></span>
+                    Kilas Berita:
+                </span>
+                <p class="truncate text-xs text-on-surface">Selamat datang di BacaKuy. Temukan laporan mendalam dari tim redaksi kami hari ini.</p>
             </div>
         </div>
     </header>
 
-    <main>
+    <main class="w-full bg-background pt-44">
         {{ $slot }}
     </main>
 
     {{-- ===== FOOTER ===== --}}
-    <footer class="border-t border-gray-800 bg-gray-950">
-        <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-            <div class="flex flex-col items-center justify-between gap-6 sm:flex-row">
-                <a href="{{ url('/') }}" class="flex items-center gap-2">
-                    <x-book-logo class="h-7 w-7 text-indigo-400" />
-                    <span class="text-xl font-medium tracking-wider text-white">Baca<span class="font-extrabold text-indigo-400">Kuy</span></span>
-                </a>
+    <footer class="mt-space-xl w-full bg-surface-container-low">
+        <div class="mx-auto max-w-[1360px] px-margin-mobile py-space-xl lg:px-margin">
+            <div class="mb-space-xl grid grid-cols-1 gap-space-lg md:grid-cols-4">
+                <div>
+                    <div class="mb-space-sm flex items-center gap-space-sm">
+                        <x-book-logo class="h-7 w-7 text-primary" />
+                        <span class="font-headline text-lg font-bold text-primary">BacaKuy</span>
+                    </div>
+                    <p class="mb-space-md text-xs leading-relaxed text-on-surface-variant">
+                        Jurnalisme integritas, mendalam, dan presisi tinggi menyajikan dinamika politik, ekonomi, dan peradaban Indonesia kontemporer.
+                    </p>
+                    <span class="text-[10px] uppercase tracking-widest text-outline">Terverifikasi Dewan Pers RI</span>
+                </div>
 
-                <nav class="flex items-center gap-6">
-                    <a href="{{ url('/#beranda') }}" class="text-sm text-gray-400 transition hover:text-white">Beranda</a>
-                    <a href="{{ url('/#artikel') }}" class="text-sm text-gray-400 transition hover:text-white">Artikel</a>
-                    <a href="{{ url('/#kategori') }}" class="text-sm text-gray-400 transition hover:text-white">Kategori</a>
-                </nav>
+                <div>
+                    <h4 class="mb-space-sm text-[11px] font-bold uppercase tracking-wider text-on-surface">Institusi Redaksi</h4>
+                    <ul class="space-y-space-xs text-xs text-on-surface-variant">
+                        <li>Redaksi &amp; Dewan Kehormatan</li>
+                        <li>Pedoman Media Siber</li>
+                        <li>Standar Faktual &amp; Ombudsman</li>
+                        <li>Karier Jurnalis</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="mb-space-sm text-[11px] font-bold uppercase tracking-wider text-on-surface">Layanan Publik</h4>
+                    <ul class="space-y-space-xs text-xs text-on-surface-variant">
+                        <li>Kontak Kami &amp; Tip Investigasi</li>
+                        <li><a href="{{ url('/#artikel') }}" class="transition hover:text-on-surface">Arsip Berita &amp; Indeks</a></li>
+                        <li>Sindikasi &amp; RSS Feed</li>
+                        <li>Iklan &amp; Kemitraan Media</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="mb-space-sm text-[11px] font-bold uppercase tracking-wider text-on-surface">Legalitas &amp; Hak Cipta</h4>
+                    <ul class="space-y-space-xs text-xs text-on-surface-variant">
+                        <li>Kebijakan Privasi</li>
+                        <li>Syarat &amp; Ketentuan Penggunaan</li>
+                        <li>Manajemen Preferensi Kuki</li>
+                    </ul>
+                </div>
             </div>
 
-            <div class="mt-8 border-t border-gray-800 pt-8 text-center text-sm text-gray-500">
-                &copy; {{ date('Y') }} {{ config('app.name', 'BacaKuy') }}. Dibuat dengan Laravel.
+            <div class="flex flex-col gap-space-sm border-t border-surface-variant pt-space-lg text-[11px] text-on-surface-variant sm:flex-row sm:items-center sm:justify-between">
+                <p>&copy; {{ date('Y') }} PT BacaKuy Nusantara Media. Hak Cipta Dilindungi Undang-Undang.</p>
+                <p>Diterbitkan dari Jakarta &bull; Kantor Berita Siber Independen</p>
             </div>
         </div>
     </footer>

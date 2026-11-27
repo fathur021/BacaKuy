@@ -1,46 +1,61 @@
 <x-app-layout>
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white shadow-sm rounded-lg overflow-hidden">
-                <div class="p-6">
+    <div class="mx-auto max-w-[1360px] space-y-space-lg">
+        <section class="border-b border-surface-variant pb-space-lg">
+            <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-secondary">Publikasi &bull; Tambah Kategori</span>
+            <h1 class="mt-space-xs font-headline text-3xl leading-tight text-primary sm:text-4xl">Buat Kanal Baru</h1>
+            <p class="mt-space-xs max-w-2xl text-xs leading-relaxed text-on-surface-variant">
+                Beri nama kanal dan slug yang mudah dikenali. Slug akan menjadi bagian dari alamat halaman kategori.
+            </p>
+        </section>
 
-                    <form method="POST" action="{{ route('categories.store') }}">
-                        @csrf
+        <form method="POST" action="{{ route('categories.store') }}" class="grid grid-cols-1 items-start gap-space-lg lg:grid-cols-12">
+            @csrf
 
-                        <div class="mb-4">
-                            <label for="name" class="block font-medium text-sm text-gray-700">Name</label>
-                            <input id="name" name="name" type="text"
-                                   value="{{ old('name') }}"
-                                   required autofocus
-                                   class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
-                            @error('name')
-                                <div class="mt-1 text-sm text-red-600">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        <div class="mb-4">
-                            <label for="slug" class="block font-medium text-sm text-gray-700">Slug</label>
-                            <input id="slug" name="slug" type="text"
-                                   value="{{ old('slug') }}"
-                                   required
-                                   class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
-                            @error('slug')
-                                <div class="mt-1 text-sm text-red-600">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        <div class="flex items-center gap-4">
-                            <button type="submit"
-                                    class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-500">
-                                {{ __('Save') }}
-                            </button>
-                            <a href="{{ route('categories.index') }}" class="text-gray-600 hover:text-gray-800">
-                                Cancel
-                            </a>
-                        </div>
-                    </form>
+            <section class="rounded border border-surface-variant bg-surface-container-lowest p-space-md shadow-sm lg:col-span-8">
+                <div class="mb-space-md flex items-center gap-space-xs border-b border-surface-variant pb-space-sm">
+                    <span class="material-symbols-outlined text-lg text-secondary">folder</span>
+                    <h2 class="font-headline text-base font-bold text-primary">Identitas Kanal</h2>
                 </div>
-            </div>
-        </div>
+
+                <div class="space-y-space-md">
+                    <div>
+                        <label for="name" class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Nama Kategori</label>
+                        <input id="name" name="name" type="text" value="{{ old('name') }}" required autofocus placeholder="Misal: Ekonomi" class="mt-space-xs block w-full rounded border-surface-variant bg-surface-container-lowest px-space-sm py-2 font-headline text-lg text-primary placeholder:text-outline focus:border-secondary focus:ring-secondary">
+                        @error('name')
+                            <p class="mt-space-xs text-[11px] font-medium text-secondary">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="slug" class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Slug</label>
+                        <input id="slug" name="slug" type="text" value="{{ old('slug') }}" required placeholder="misal: ekonomi" class="mt-space-xs block w-full rounded border-surface-variant bg-surface-container-lowest px-space-sm py-2 text-sm text-on-surface placeholder:text-outline focus:border-secondary focus:ring-secondary">
+                        <p class="mt-space-xs text-[10px] text-outline">Gunakan huruf kecil, angka, dan tanda hubung. Slug harus unik.</p>
+                        @error('slug')
+                            <p class="mt-space-xs text-[11px] font-medium text-secondary">{{ $message }}</p>
+                        @enderror
+                    </div>
+                </div>
+            </section>
+
+            <aside class="space-y-space-lg lg:col-span-4">
+                <div class="rounded bg-primary p-space-md text-on-primary shadow-sm">
+                    <span class="flex items-center gap-space-xs text-[10px] font-bold uppercase tracking-widest text-secondary-container">
+                        <span class="material-symbols-outlined text-base">info</span>
+                        Catatan
+                    </span>
+                    <p class="mt-space-sm text-[11px] leading-relaxed text-on-primary-container">
+                        Kategori yang dibuat di sini otomatis muncul di navigasi portal dan bisa dipilih saat menulis artikel.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-space-sm">
+                    <button type="submit" class="flex items-center gap-1 rounded bg-secondary px-space-md py-space-xs text-[11px] font-bold uppercase tracking-wider text-on-secondary transition hover:bg-secondary-container hover:text-on-secondary-container">
+                        <span class="material-symbols-outlined text-base">save</span>
+                        Simpan Kategori
+                    </button>
+                    <a href="{{ route('categories.index') }}" class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant transition hover:text-primary">Batal</a>
+                </div>
+            </aside>
+        </form>
     </div>
 </x-app-layout>

@@ -1,67 +1,86 @@
 <x-app-layout>
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-[1360px] space-y-space-lg">
+        <section class="flex flex-col justify-between gap-space-md border-b border-surface-variant pb-space-lg lg:flex-row lg:items-end">
+            <div>
+                <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-secondary">Publikasi &bull; Kategori</span>
+                <h1 class="mt-space-xs font-headline text-3xl leading-tight text-primary sm:text-4xl">Kanal Berita</h1>
+                <p class="mt-space-xs max-w-2xl text-xs leading-relaxed text-on-surface-variant">
+                    Susun kanal yang dipakai pembaca untuk menjelajahi arsip berita. Slug dipakai sebagai alamat halaman kategori.
+                </p>
+            </div>
+            <a href="{{ route('categories.create') }}" class="flex w-fit items-center gap-1 rounded bg-secondary px-space-md py-space-xs text-[11px] font-bold uppercase tracking-wider text-on-secondary transition hover:bg-secondary-container hover:text-on-secondary-container">
+                <span class="material-symbols-outlined text-base">add_circle</span>
+                Tambah Kategori
+            </a>
+        </section>
 
-            @if (session('success'))
-                <div class="mb-4 px-4 py-3 bg-green-100 text-green-800 rounded-md">
-                    {{ session('success') }}
-                </div>
-            @endif
+        @if (session('success'))
+            <div class="border-l-2 border-secondary bg-surface-container px-space-md py-space-sm text-xs font-semibold text-on-surface">
+                {{ session('success') }}
+            </div>
+        @endif
 
-            <div class="bg-white shadow-sm rounded-lg overflow-hidden">
-                <div class="p-6">
+        <section class="overflow-hidden rounded border border-surface-variant bg-surface-container-lowest shadow-sm">
+            <div class="flex items-center justify-between border-b border-surface-variant bg-surface-container px-space-md py-space-sm">
+                <h2 class="font-headline text-base font-bold text-primary">Daftar Kategori</h2>
+                <span class="text-[10px] uppercase tracking-wider text-outline">{{ $categories->total() }} kanal</span>
+            </div>
 
-                    <a href="{{ route('categories.create') }}"
-                       class="inline-block mb-4 px-4 py-2 bg-indigo-600 text-white text-sm font-semibold rounded-md hover:bg-indigo-500">
-                        {{ __('Create Category') }}
-                    </a>
-
-                    <table class="w-full text-sm text-left border border-gray-200">
-                        <thead>
-                            <tr class="bg-gray-100 border-b border-gray-200">
-                                <th class="py-3 px-4">#</th>
-                                <th class="py-3 px-4">Name</th>
-                                <th class="py-3 px-4">Slug</th>
-                                <th class="py-3 px-4">Created</th>
-                                <th class="py-3 px-4">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @forelse ($categories as $category)
-                                <tr class="border-b border-gray-200 hover:bg-gray-50">
-                                    <td class="py-3 px-4">{{ $loop->iteration }}</td>
-                                    <td class="py-3 px-4 font-medium">{{ $category->name }}</td>
-                                    <td class="py-3 px-4 text-gray-600">{{ $category->slug }}</td>
-                                    <td class="py-3 px-4 text-gray-500">{{ $category->created_at->format('d M Y H:i') }}</td>
-                                    <td class="py-3 px-4">
-                                        <a href="{{ route('categories.show', $category) }}"
-                                           class="inline-block px-3 py-1 text-xs font-semibold text-white bg-blue-600 rounded-md hover:bg-blue-500">
-                                            View
-                                        </a>
-                                        <a href="{{ route('categories.edit', $category) }}"
-                                           class="inline-block ml-1 px-3 py-1 text-xs font-semibold text-white bg-yellow-500 rounded-md hover:bg-yellow-400">
-                                            Edit
-                                        </a>
-                                        <form action="{{ route('categories.destroy', $category) }}" method="POST" class="inline ml-1"
-                                              onsubmit="return confirm('Are you sure?')">
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-[640px] text-left text-xs">
+                    <thead class="bg-surface-container-low text-[10px] uppercase tracking-wider text-on-surface-variant">
+                        <tr>
+                            <th class="px-space-md py-space-sm font-bold">#</th>
+                            <th class="px-space-md py-space-sm font-bold">Nama</th>
+                            <th class="px-space-md py-space-sm font-bold">Slug</th>
+                            <th class="px-space-md py-space-sm font-bold">Artikel</th>
+                            <th class="px-space-md py-space-sm font-bold">Dibuat</th>
+                            <th class="px-space-md py-space-sm text-right font-bold">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-surface-variant">
+                        @forelse ($categories as $category)
+                            <tr class="transition hover:bg-surface-container-lowest">
+                                <td class="px-space-md py-space-sm text-outline">{{ $loop->iteration }}</td>
+                                <td class="px-space-md py-space-sm">
+                                    <span class="flex items-center gap-space-xs font-semibold text-primary">
+                                        <span class="material-symbols-outlined text-base text-secondary">folder</span>
+                                        {{ $category->name }}
+                                    </span>
+                                </td>
+                                <td class="px-space-md py-space-sm text-on-surface-variant">/{{ $category->slug }}</td>
+                                <td class="px-space-md py-space-sm">
+                                    <span class="font-headline text-base font-bold text-secondary">{{ $category->posts_count }}</span>
+                                </td>
+                                <td class="px-space-md py-space-sm text-on-surface-variant">{{ $category->created_at?->format('d M Y') }}</td>
+                                <td class="px-space-md py-space-sm">
+                                    <div class="flex justify-end gap-space-xs">
+                                        <a href="{{ route('categories.show', $category) }}" target="_blank" rel="noopener" class="rounded border border-surface-variant px-space-xs py-1 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant transition hover:border-primary hover:text-primary">Lihat</a>
+                                        <a href="{{ route('categories.edit', $category) }}" class="rounded border border-surface-variant px-space-xs py-1 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant transition hover:border-secondary hover:text-secondary">Edit</a>
+                                        <form action="{{ route('categories.destroy', $category) }}" method="POST" onsubmit="return confirm('Hapus kategori ini?')">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit"
-                                                    class="inline-block px-3 py-1 text-xs font-semibold text-white bg-red-600 rounded-md hover:bg-red-500">
-                                                Delete
-                                            </button>
+                                            <button type="submit" class="rounded border border-surface-variant px-space-xs py-1 text-[10px] font-bold uppercase tracking-wider text-secondary transition hover:border-secondary hover:bg-surface-container">Hapus</button>
                                         </form>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="5" class="py-4 text-center text-gray-500">{{ __('No categories found.') }}</td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6" class="px-space-md py-space-xl text-center text-on-surface-variant">
+                                    Belum ada kategori. Tambahkan kanal pertama agar artikel bisa dikelompokkan.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
-        </div>
+
+            @if ($categories->hasPages())
+                <div class="border-t border-surface-variant px-space-md py-space-sm">
+                    {{ $categories->links() }}
+                </div>
+            @endif
+        </section>
     </div>
 </x-app-layout>

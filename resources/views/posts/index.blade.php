@@ -1,103 +1,100 @@
 <x-app-layout>
+    <div class="mx-auto max-w-[1360px] space-y-space-lg">
+        <section class="flex flex-col justify-between gap-space-md border-b border-surface-variant pb-space-lg lg:flex-row lg:items-end">
+            <div>
+                <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-secondary">Publikasi &bull; Artikel</span>
+                <h1 class="mt-space-xs font-headline text-3xl leading-tight text-primary sm:text-4xl">Antrean Produksi Artikel</h1>
+                <p class="mt-space-xs max-w-2xl text-xs leading-relaxed text-on-surface-variant">
+                    Kelola tulisan milik Anda. Artikel berstatus draf masih menunggu tinjauan sebelum tampil di portal.
+                </p>
+            </div>
+            <a href="{{ route('posts.create') }}" class="flex w-fit items-center gap-1 rounded bg-secondary px-space-md py-space-xs text-[11px] font-bold uppercase tracking-wider text-on-secondary transition hover:bg-secondary-container hover:text-on-secondary-container">
+                <span class="material-symbols-outlined text-base">add_circle</span>
+                Tulis Artikel
+            </a>
+        </section>
 
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Posts') }}
-        </h2>
-    </x-slot>
+        @if (session('success'))
+            <div class="border-l-2 border-secondary bg-surface-container px-space-md py-space-sm text-xs font-semibold text-on-surface">
+                {{ session('success') }}
+            </div>
+        @endif
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section class="overflow-hidden rounded border border-surface-variant bg-surface-container-lowest shadow-sm">
+            <div class="flex items-center justify-between border-b border-surface-variant bg-surface-container px-space-md py-space-sm">
+                <h2 class="font-headline text-base font-bold text-primary">Daftar Artikel</h2>
+                <span class="text-[10px] uppercase tracking-wider text-outline">{{ $posts->total() }} tulisan</span>
+            </div>
 
-            @if (session('success'))
-                <div class="mb-4 px-4 py-3 bg-green-100 text-green-800 rounded-md">
-                    {{ session('success') }}
-                </div>
-            @endif
-
-            <div class="bg-white shadow-sm rounded-lg overflow-hidden">
-                <div class="p-6">
-
-                    <a href="{{ route('posts.create') }}"
-                       class="inline-block mb-4 px-4 py-2 bg-indigo-600 text-white text-sm font-semibold rounded-md hover:bg-indigo-500">
-                        {{ __('Create Post') }}
-                    </a>
-
-                    <table class="w-full text-sm text-left border border-gray-200">
-                        <thead>
-                            <tr class="bg-gray-100 border-b border-gray-200">
-                                <th class="py-3 px-4">#</th>
-                                <th class="py-3 px-4">Title</th>
-                                <th class="py-3 px-4">Image</th>
-                                <th class="py-3 px-4">Category</th>
-                                <th class="py-3 px-4">Status</th>
-                                <th class="py-3 px-4">Created</th>
-                                <th class="py-3 px-4">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @forelse ($posts as $post)
-                                <tr class="border-b border-gray-200 hover:bg-gray-50">
-                                    <td class="py-3 px-4">{{ $loop->iteration }}</td>
-                                    <td class="py-3 px-4 font-medium">{{ $post->title }}</td>
-
-                                    <td class="py-3 px-4">
-                                        @if ($post->image)
-                                            <img src="{{ asset('storage/' . $post->image) }}"
-                                                 alt="{{ $post->title }}"
-                                                 class="h-10 w-14 object-cover rounded">
-                                        @else
-                                            <span class="text-gray-400">No image</span>
-                                        @endif
-                                    </td>
-
-                                    <td class="py-3 px-4 text-gray-600">{{ $post->category?->name }}</td>
-
-                                    <td class="py-3 px-4">
-                                        @if ($post->status === 'publish')
-                                            <span class="px-2 py-1 text-xs font-semibold text-white bg-green-600 rounded-full">Publish</span>
-                                        @else
-                                            <span class="px-2 py-1 text-xs font-semibold text-gray-600 bg-gray-200 rounded-full">Draft</span>
-                                        @endif
-                                    </td>
-
-                                    <td class="py-3 px-4 text-gray-500">{{ $post->created_at->format('d M Y H:i') }}</td>
-
-                                    <td class="py-3 px-4">
-                                        <a href="{{ route('posts.show', $post) }}"
-                                           class="inline-block px-3 py-1 text-xs font-semibold text-white bg-blue-600 rounded-md hover:bg-blue-500">
-                                            View
-                                        </a>
-
-                                        <a href="{{ route('posts.edit', $post) }}"
-                                           class="inline-block ml-1 px-3 py-1 text-xs font-semibold text-white bg-yellow-500 rounded-md hover:bg-yellow-400">
-                                            Edit
-                                        </a>
-
-                                        <form action="{{ route('posts.destroy', $post) }}" method="POST" class="inline ml-1"
-                                              onsubmit="return confirm('Are you sure?')">
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-[820px] text-left text-xs">
+                    <thead class="bg-surface-container-low text-[10px] uppercase tracking-wider text-on-surface-variant">
+                        <tr>
+                            <th class="px-space-md py-space-sm font-bold">#</th>
+                            <th class="px-space-md py-space-sm font-bold">Judul</th>
+                            <th class="px-space-md py-space-sm font-bold">Gambar</th>
+                            <th class="px-space-md py-space-sm font-bold">Kategori</th>
+                            <th class="px-space-md py-space-sm font-bold">Status</th>
+                            <th class="px-space-md py-space-sm font-bold">Dibuat</th>
+                            <th class="px-space-md py-space-sm text-right font-bold">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-surface-variant">
+                        @forelse ($posts as $post)
+                            <tr class="transition hover:bg-surface-container-lowest">
+                                <td class="px-space-md py-space-sm text-outline">{{ $loop->iteration }}</td>
+                                <td class="px-space-md py-space-sm">
+                                    <p class="font-semibold leading-snug text-primary">{{ $post->title }}</p>
+                                    <p class="mt-0.5 text-[10px] text-outline">/{{ $post->slug }}</p>
+                                </td>
+                                <td class="px-space-md py-space-sm">
+                                    @if ($post->image)
+                                        <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}" class="h-10 w-14 rounded object-cover">
+                                    @else
+                                        <span class="text-[10px] text-outline">Tanpa gambar</span>
+                                    @endif
+                                </td>
+                                <td class="px-space-md py-space-sm text-on-surface-variant">{{ $post->category?->name ?? '-' }}</td>
+                                <td class="px-space-md py-space-sm">
+                                    @if ($post->status === 'publish')
+                                        <span class="inline-flex items-center gap-1 rounded bg-tertiary-fixed px-space-xs py-0.5 text-[10px] font-bold uppercase tracking-wider text-on-tertiary-fixed-variant">
+                                            <span class="material-symbols-outlined text-xs">publish</span> Terbit
+                                        </span>
+                                    @else
+                                        <span class="inline-flex items-center gap-1 rounded bg-surface-container px-space-xs py-0.5 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">
+                                            <span class="material-symbols-outlined text-xs">edit_note</span> Draf
+                                        </span>
+                                    @endif
+                                </td>
+                                <td class="px-space-md py-space-sm text-on-surface-variant">{{ $post->created_at?->format('d M Y H:i') }}</td>
+                                <td class="px-space-md py-space-sm">
+                                    <div class="flex justify-end gap-space-xs">
+                                        <a href="{{ route('posts.show', $post) }}" class="rounded border border-surface-variant px-space-xs py-1 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant transition hover:border-primary hover:text-primary">Lihat</a>
+                                        <a href="{{ route('posts.edit', $post) }}" class="rounded border border-surface-variant px-space-xs py-1 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant transition hover:border-secondary hover:text-secondary">Edit</a>
+                                        <form action="{{ route('posts.destroy', $post) }}" method="POST" onsubmit="return confirm('Hapus artikel ini?')">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit"
-                                                    class="inline-block px-3 py-1 text-xs font-semibold text-white bg-red-600 rounded-md hover:bg-red-500">
-                                                Delete
-                                            </button>
+                                            <button type="submit" class="rounded border border-surface-variant px-space-xs py-1 text-[10px] font-bold uppercase tracking-wider text-secondary transition hover:border-secondary hover:bg-surface-container">Hapus</button>
                                         </form>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="7" class="py-4 text-center text-gray-500">{{ __('No posts found.') }}</td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-
-                    <div class="mt-4">
-                        {{ $posts->links() }}
-                    </div>
-                </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="px-space-md py-space-xl text-center text-on-surface-variant">
+                                    Belum ada artikel. Klik <strong>Tulis Artikel</strong> untuk membuat yang pertama.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
-        </div>
+
+            @if ($posts->hasPages())
+                <div class="border-t border-surface-variant px-space-md py-space-sm">
+                    {{ $posts->links() }}
+                </div>
+            @endif
+        </section>
     </div>
 </x-app-layout>

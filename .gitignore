@@ -9,6 +9,7 @@
 /.idea
 /.nova
 /.phpunit.cache
+/opencode.json
 /.vscode
 /.zed
 /auth.json
