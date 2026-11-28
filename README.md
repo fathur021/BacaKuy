@@ -1,39 +1,47 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Laravel-12-red" alt="Laravel 12">
   <img src="https://img.shields.io/badge/PHP-8.2+-blue" alt="PHP 8.2+">
-  <img src="https://img.shields.io/badge/DB-SQLite-green" alt="SQLite">
+  <img src="https://img.shields.io/badge/MySQL-8.4-orange" alt="MySQL 8.4">
+  <img src="https://img.shields.io/badge/Tailwind-CSS-38bdf8" alt="Tailwind CSS">
 </p>
 
 # BacaKuy
 
-**BacaKuy** adalah platform blog sederhana untuk menulis, mengelola, dan berbagi artikel. Dibangun dengan Laravel 12, Tailwind CSS, dan SQLite.
+**BacaKuy** adalah portal berita berbasis database dengan CMS dua peran: `pembaca` dan `admin`. Publik bisa membaca artikel, mengikuti tagar, membuka halaman statis, dan mengirim komentar tanpa login. CMS hanya bisa diakses oleh `admin`.
 
 ## Fitur
 
-### Untuk Publik (tanpa login)
-- Halaman beranda dengan artikel terbaru & daftar kategori
-- Halaman detail artikel (`/articles/{post}`) — hanya menampilkan artikel **publish**
-- Halaman kategori berisi daftar artikel publish di kategori tersebut
+### Untuk publik (tanpa login)
+- Beranda dengan artikel utama, kilas berita, laporan khusus, dan pilihan redaksi
+- Halaman detail artikel (`/articles/{post}`) — hanya artikel berstatus `publish`
+- Halaman kategori, halaman penulis, pencarian, halaman statis, dan RSS (`/feed`)
+- Komentar tamu tanpa login: masuk antrean `pending`, tampil di artikel setelah disetujui admin; surel hanya terlihat di CMS
 
-### Untuk Pengguna Terdaftar
-- Dashboard admin dengan kartu statistik (total/publish/draft post, kategori)
-- CRUD **Post** (tambah, lihat, edit, hapus) + upload gambar
-- CRUD **Kategori**
-- Setiap pengguna **hanya bisa melihat/mengelola post miliknya sendiri** (post orang lain = 403)
-- Profil pengguna (edit nama/email, ubah password, hapus akun)
+### Untuk admin
+- Dashboard statistik konten
+- CRUD artikel, kategori, halaman statis, dan anggota tim
+- Antrean review artikel serta moderasi komentar (setujui/tolak)
+- Tagar, pustaka media, dan pengaturan portal dari database
+- Analisis konten dan unduhan laporan CSV
+
+Peran `pembaca` hanya bisa mengelola profilnya sendiri. Artikel yang dikelola di CMS terbatas pada artikel milik admin yang sedang login.
+
+> **Catatan:** halaman “Analisis Trafik” merangkum data yang sudah ada (artikel, komentar, pengguna, kategori). Belum ada pencatatan kunjungan per artikel, jadi angkanya bukan trafik sungguhan.
 
 ## Teknologi
 
 - [Laravel 12](https://laravel.com) — framework PHP
-- [Laravel Breeze](https://laravel.com/docs/12.x/starter-kits) — autentikasi (login, register, verified email)
-- [Tailwind CSS](https://tailwindcss.com) v3 — styling
-- [SQLite](https://www.sqlite.org) — database
+- [Laravel Breeze](https://laravel.com/docs/12.x/starter-kits) — autentikasi
+- [Tailwind CSS](https://tailwindcss.com) — styling via Vite
+- MySQL 8.4 di Docker — database aplikasi
+- PHP lokal menjalankan aplikasi (bukan di container)
 
 ## Persyaratan
 
-- PHP 8.2+
+- PHP 8.2+ dengan ekstensi `pdo_mysql`, `dom`, dan `libxml`
 - Composer
 - Node.js & npm
+- Docker beserta `docker compose`
 
 ## Instalasi
 
@@ -44,94 +52,137 @@
    cd BacaKuy
    ```
 
-2. **Install dependency PHP & JS**
+2. **Jalankan database**
+
+   ```bash
+   docker compose up -d
+   ```
+
+   MySQL berjalan di port `3306`, phpMyAdmin di `http://localhost:8081`.
+
+3. **Install dependensi**
 
    ```bash
    composer install
    npm install
    ```
 
-3. **Konfigurasi environment**
+4. **Siapkan environment**
 
    ```bash
    cp .env.example .env
    php artisan key:generate
    ```
 
-   Pastikan di `.env`:
+   Pastikan bagian database di `.env` sesuai dengan `docker-compose.yml`:
 
    ```env
    APP_NAME=BacaKuy
-   DB_CONNECTION=sqlite
+   APP_ENV=local
+   APP_DEBUG=false
+   APP_URL=http://127.0.0.1:8000
+
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=bacakuy
+   DB_USERNAME=bacakuy
+   DB_PASSWORD=password
    ```
 
-4. **Buat database & jalankan migrasi**
+5. **Migrasi dan isi data awal**
 
    ```bash
-   php -r "touch('database/database.sqlite');"
-   php artisan migrate
-   ```
-
-5. **Buat symlink storage (untuk gambar upload)**
-
-   ```bash
+   php artisan migrate --seed
    php artisan storage:link
    ```
 
-6. **Build asset frontend**
+   Seeder membuat satu akun uji, halaman statis, pengaturan portal, dan tujuh artikel berjudul awalan `Contoh`.
+
+6. **Build aset frontend**
 
    ```bash
    npm run build
    ```
 
-7. **Jalankan server**
+   Saat mengembangkan tampilan, jalankan `npm run dev` atau `composer dev` agar aset ikut segar.
+
+7. **Jalankan aplikasi**
 
    ```bash
    php artisan serve
    ```
 
-   Buka `http://localhost:8000`.
+   Buka `http://127.0.0.1:8000`.
 
 ## Akun
 
-Daftar lewat tombol **Register** di halaman beranda, atau buat via tinker:
+Pendaftaran lewat halaman `/register` menghasilkan peran `pembaca`. Untuk membuat admin lokal:
 
 ```bash
-php artisan tinker --execute "App\Models\User::create(['name' => 'Nama', 'email' => 'email@example.com', 'password' => bcrypt('password')]);"
+php artisan tinker --execute "App\Models\User::create(['name' => 'Admin BacaKuy', 'email' => 'admin@bacakuy.test', 'password' => Illuminate\Support\Facades\Hash::make('SANDI_KUAT_ANDA'), 'role' => 'admin']);"
 ```
 
-## Route Utama
+Seeder juga membuat `test@example.com` dengan kata sandi `password` hanya untuk keperluan uji lokal. Hapus atau ganti kata sandinya sebelum dipakai di luar lokal.
 
-| Method | URI                    | Nama               | Akses  | Keterangan                    |
-|--------|------------------------|--------------------|--------|-------------------------------|
-| GET    | `/`                    | —                  | publik | Beranda                       |
-| GET    | `/articles/{post}`     | `articles.show`    | publik | Detail artikel (publish saja) |
-| GET    | `/categories/{category}` | `categories.show` | publik | Artikel per kategori          |
-| GET    | `/dashboard`           | `dashboard`        | auth   | Dashboard admin               |
-| GET/POST | `/posts` ...         | `posts.*`          | auth   | CRUD post (punya sendiri)     |
-| GET/POST | `/categories` ...    | `categories.*`     | auth   | CRUD kategori                 |
+Setelah artikel sungguhan cukup, hapus artikel `Contoh …` lewat CMS dan hapus pemanggilan `DemoArticleSeeder` dari `database/seeders/DatabaseSeeder.php`.
 
-## Struktur Folder Utama
+## Perintah pengembangan
+
+```bash
+php artisan test          # menjalankan seluruh tes
+vendor/bin/pest           # cara alternatif menjalankan tes
+vendor/bin/pint --dirty   # merapikan file PHP yang berubah
+composer audit --locked   # memeriksa kerentanan dependensi
+```
+
+## Route utama
+
+| Method | URI | Akses | Keterangan |
+| --- | --- | --- | --- |
+| GET | `/` | publik | Beranda |
+| GET | `/articles/{post}` | publik | Detail artikel publish |
+| GET | `/categories/{category}` | publik | Artikel per kategori |
+| GET | `/authors/{user}` | publik | Halaman penulis |
+| GET | `/search` | publik | Pencarian artikel |
+| GET | `/feed` | publik | RSS |
+| GET | `/halaman/{staticPage}` | publik | Halaman statis |
+| POST | `/articles/{post}/comments` | publik | Kirim komentar tamu |
+| GET | `/dashboard` | admin | Ringkasan konten |
+| GET/PUT/DELETE | `/posts` | admin | Kelola artikel |
+| GET/PATCH | `/reviews`, `/comments` | admin | Review & moderasi |
+| GET | `/analytics`, `/tags`, `/media`, `/team` | admin | CMS lainnya |
+| GET/PATCH | `/settings`, `/pages` | admin | Pengaturan & halaman statis |
+| GET/PATCH | `/profile` | auth | Profil pengguna |
+
+## Struktur folder utama
 
 ```
-app/
-├── Http/Controllers/
-│   ├── ArticleController.php      # halaman artikel publik
-│   ├── CategoryController.php     # CRUD & halaman kategori
-│   ├── DashboardController.php    # dashboard admin
-│   ├── PostController.php         # CRUD post (hanya milik sendiri)
-│   └── WelcomeController.php      # halaman beranda
-├── Models/Post.php, Category.php
-└── View/Components/PublicLayout.php
-
+app/Http/Controllers/
+├── Auth/          # login, register, sandi, verifikasi
+├── Cms/           # dashboard, artikel, review, komentar, analitik, dll.
+├── Profile/       # profil pengguna
+└── PublicSite/    # beranda, artikel, kategori, penulis, pencarian, RSS
+app/Http/Middleware/EnsureUserIsAdmin.php
+app/Models/        # Post, Category, Comment, User, StaticPage, SiteSetting
 resources/views/
-├── welcome.blade.php              # beranda
-├── articles/show.blade.php        # detail artikel publik
-├── layouts/                       # app, public, sidebar, topbar, guest
-├── posts/                         # index, create, edit, show (admin)
-├── categories/                    # index, create, edit, show (publik)
-└── dashboard.blade.php            # dashboard admin
+├── articles/, auth/, categories/, cms/, posts/, static-pages/
+└── layouts/       # app, public, sidebar, topbar, guest
+database/seeders/  # data awal dan artikel contoh
 ```
+
+## Keamanan
+
+- `APP_DEBUG=false`; aktifkan HTTPS dan biarkan cookie aman otomatis saat `APP_ENV=production`.
+- Akses CMS memakai `auth` + `admin`; artikel publik hanya berstatus `publish`.
+- Unggahan dibatasi JPEG/PNG/WebP maksimal 2 MB; SVG ditolak.
+- Isi artikel dibersihkan lewat `Post::safeContent()` sebelum dicetak sebagai HTML.
+- Pembatasan percobaan: login 5 kali, register/lupa sandi/reset sandi 6 kali, komentar 10 kali per menit.
+
+## Belum aktif
+
+- Form newsletter di beranda masih berupa tampilan, belum memproses data.
+- Pencatatan trafik sungguhan dan pemilihan artikel unggulan manual belum tersedia.
 
 ## Lisensi
 
