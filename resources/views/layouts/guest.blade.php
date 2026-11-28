@@ -22,7 +22,7 @@
             <div class="absolute -bottom-24 -left-16 h-64 w-64 rounded-full border border-primary-container"></div>
 
             <div class="relative flex items-center gap-space-sm">
-                <x-book-logo class="h-9 w-9 text-on-primary" />
+                <x-ui.book-logo class="h-9 w-9 text-on-primary" />
                 <span class="font-headline text-xl font-bold">Baca<span class="text-secondary-container">Kuy</span></span>
             </div>
 
@@ -49,7 +49,7 @@
         {{-- Panel form --}}
         <main class="flex flex-col items-center justify-center px-margin-mobile py-space-xl lg:px-margin">
             <div class="mb-space-lg flex items-center gap-space-sm lg:hidden">
-                <x-book-logo class="h-8 w-8 text-primary" />
+                <x-ui.book-logo class="h-8 w-8 text-primary" />
                 <span class="font-headline text-lg font-bold text-primary">BacaKuy</span>
             </div>
 

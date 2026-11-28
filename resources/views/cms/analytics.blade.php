@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-layouts.app-layout>
     <div class="mx-auto w-full max-w-[1400px]">
         <div class="mb-space-lg flex flex-wrap items-end justify-between gap-space-md">
             <div>
@@ -10,10 +10,10 @@
                 <p class="mt-space-xs text-xs text-on-surface-variant">Ringkasan performa portal dan artikel paling banyak dibaca.</p>
             </div>
 
-            <button type="button" class="flex items-center gap-space-xs rounded bg-surface-container-lowest px-space-md py-space-sm text-[11px] font-bold uppercase tracking-wider text-on-surface shadow-sm transition hover:bg-surface-container">
+            <a href="{{ route('cms.analytics.export') }}" class="flex items-center gap-space-xs rounded bg-surface-container-lowest px-space-md py-space-sm text-[11px] font-bold uppercase tracking-wider text-on-surface shadow-sm transition hover:bg-surface-container">
                 <span class="material-symbols-outlined text-base">download</span>
                 Unduh Laporan
-            </button>
+            </a>
         </div>
 
         <div class="mb-space-lg grid grid-cols-1 gap-space-md sm:grid-cols-2 lg:grid-cols-4">
@@ -33,10 +33,10 @@
         <div class="mb-space-lg rounded bg-surface-container-lowest p-space-md shadow-sm">
             <div class="mb-space-md flex flex-wrap items-center justify-between gap-space-sm">
                 <div>
-                    <h2 class="font-headline text-base font-bold text-primary">Sumber Kunjungan</h2>
-                    <p class="mt-0.5 text-[11px] text-on-surface-variant">Proporsi pembaca berdasarkan kanal masuk.</p>
+                    <h2 class="font-headline text-base font-bold text-primary">Distribusi Kanal</h2>
+                    <p class="mt-0.5 text-[11px] text-on-surface-variant">Proporsi artikel terbit berdasarkan kategori.</p>
                 </div>
-                <span class="rounded bg-surface-container px-space-xs py-0.5 text-[10px] font-bold uppercase tracking-wider text-secondary">30 Hari</span>
+                <span class="rounded bg-surface-container px-space-xs py-0.5 text-[10px] font-bold uppercase tracking-wider text-secondary">Saat Ini</span>
             </div>
 
             <div class="space-y-space-md">
@@ -62,7 +62,7 @@
                     <h2 class="font-headline text-base font-bold text-primary">Artikel Teratas</h2>
                     <p class="mt-0.5 text-[11px] text-on-surface-variant">Lima tulisan dengan tayangan tertinggi periode ini.</p>
                 </div>
-                <button type="button" class="rounded bg-surface-container px-space-sm py-space-xs text-[10px] font-bold uppercase tracking-wider text-primary transition hover:bg-surface-container-high">Detail Trafik</button>
+                <a href="{{ route('posts.index') }}" class="rounded bg-surface-container px-space-sm py-space-xs text-[10px] font-bold uppercase tracking-wider text-primary transition hover:bg-surface-container-high">Detail Trafik</a>
             </div>
 
             <div class="overflow-x-auto">
@@ -99,4 +99,4 @@
             </div>
         </div>
     </div>
-</x-app-layout>
+</x-layouts.app-layout>

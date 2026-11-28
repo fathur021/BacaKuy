@@ -12,6 +12,27 @@ test('profile page is displayed', function () {
     $response->assertOk();
 });
 
+test('pembaca melihat halaman profil tanpa tampilan CMS', function () {
+    $pembaca = User::factory()->create();
+
+    $this->actingAs($pembaca)
+        ->get('/profile')
+        ->assertSuccessful()
+        ->assertSee('Profil Saya')
+        ->assertDontSee('REDAKSI CMS')
+        ->assertDontSee(route('dashboard'), false)
+        ->assertDontSee(route('posts.index'), false);
+});
+
+test('admin melihat halaman profil di dalam CMS', function () {
+    $admin = User::factory()->admin()->create();
+
+    $this->actingAs($admin)
+        ->get('/profile')
+        ->assertSuccessful()
+        ->assertSee('Redaksi CMS');
+});
+
 test('profile information can be updated', function () {
     $user = User::factory()->create();
 

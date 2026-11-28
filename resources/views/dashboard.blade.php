@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-layouts.app-layout>
     <div class="mx-auto max-w-[1360px] space-y-space-lg">
         {{-- ===== SAPAAN ===== --}}
         <section class="flex flex-col justify-between gap-space-md border-b border-surface-variant pb-space-lg lg:flex-row lg:items-end">
@@ -26,12 +26,6 @@
                 </a>
             </div>
         </section>
-
-        @if (session('success'))
-            <div class="border-l-2 border-secondary bg-surface-container px-space-md py-space-sm text-xs font-semibold text-on-surface">
-                {{ session('success') }}
-            </div>
-        @endif
 
         {{-- ===== METRIK ===== --}}
         <section class="grid grid-cols-2 gap-space-md lg:grid-cols-4">
@@ -168,4 +162,4 @@
             </aside>
         </section>
     </div>
-</x-app-layout>
+</x-layouts.app-layout>

@@ -1,4 +1,4 @@
-<x-public-layout :title="$user->name . ' — Penulis BacaKuy'">
+<x-layouts.public-layout :title="$user->name . ' — Penulis BacaKuy'">
 
     @php
         $fallbackImages = [
@@ -131,4 +131,4 @@
         </div>
     </section>
 
-</x-public-layout>
+</x-layouts.public-layout>

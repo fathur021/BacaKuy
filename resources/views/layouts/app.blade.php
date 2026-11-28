@@ -15,6 +15,8 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-surface-container-low font-sans text-on-surface antialiased">
+    <x-ui.toast />
+
     <div class="flex min-h-screen">
         @include('layouts.sidebar')
 

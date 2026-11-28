@@ -6,7 +6,7 @@ use App\Models\User;
 
 function contohRedaksi(): array
 {
-    $user = User::factory()->create();
+    $user = User::factory()->admin()->create();
     $category = Category::create([
         'name' => 'Ekonomi',
         'slug' => 'ekonomi',
@@ -39,6 +39,7 @@ it('menampilkan halaman publik tanpa login', function (string $path) {
 })->with([
     'beranda' => '/',
     'pencarian' => '/search',
+    'feed' => '/feed',
     'masuk' => '/login',
     'daftar' => '/register',
 ]);
@@ -82,8 +83,24 @@ it('menampilkan seluruh halaman CMS setelah login', function (string $path) {
     'komentar' => '/comments',
     'pengaturan portal' => '/settings',
     'halaman statis' => '/pages',
+    'tambah halaman statis' => '/pages/create',
     'profil' => '/profile',
 ]);
+
+it('memakai kategori dari database pada navigasi halaman publik', function () {
+    $data = contohRedaksi();
+
+    $this->get(route('articles.show', $data['published']))
+        ->assertSuccessful()
+        ->assertSee('Ekonomi')
+        ->assertSee(route('categories.show', $data['category']), false)
+        ->assertDontSee(url('/#kategori'), false);
+
+    $this->get(route('authors.show', $data['user']))
+        ->assertSuccessful()
+        ->assertSee('Ekonomi')
+        ->assertDontSee(url('/#kategori'), false);
+});
 
 it('menolak artikel draft untuk publik', function () {
     $data = contohRedaksi();

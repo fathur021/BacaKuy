@@ -14,25 +14,25 @@
         @method('put')
 
         <div>
-            <x-input-label for="update_password_current_password" :value="__('Kata Sandi Saat Ini')" />
-            <x-text-input id="update_password_current_password" name="current_password" type="password" class="mt-space-xs block w-full" autocomplete="current-password" />
-            <x-input-error :messages="$errors->updatePassword->get('current_password')" class="mt-space-xs" />
+            <x-ui.input-label for="update_password_current_password" :value="__('Kata Sandi Saat Ini')" />
+            <x-ui.text-input id="update_password_current_password" name="current_password" type="password" class="mt-space-xs block w-full" autocomplete="current-password" />
+            <x-ui.input-error :messages="$errors->updatePassword->get('current_password')" class="mt-space-xs" />
         </div>
 
         <div>
-            <x-input-label for="update_password_password" :value="__('Kata Sandi Baru')" />
-            <x-text-input id="update_password_password" name="password" type="password" class="mt-space-xs block w-full" autocomplete="new-password" />
-            <x-input-error :messages="$errors->updatePassword->get('password')" class="mt-space-xs" />
+            <x-ui.input-label for="update_password_password" :value="__('Kata Sandi Baru')" />
+            <x-ui.text-input id="update_password_password" name="password" type="password" class="mt-space-xs block w-full" autocomplete="new-password" />
+            <x-ui.input-error :messages="$errors->updatePassword->get('password')" class="mt-space-xs" />
         </div>
 
         <div>
-            <x-input-label for="update_password_password_confirmation" :value="__('Konfirmasi Kata Sandi')" />
-            <x-text-input id="update_password_password_confirmation" name="password_confirmation" type="password" class="mt-space-xs block w-full" autocomplete="new-password" />
-            <x-input-error :messages="$errors->updatePassword->get('password_confirmation')" class="mt-space-xs" />
+            <x-ui.input-label for="update_password_password_confirmation" :value="__('Konfirmasi Kata Sandi')" />
+            <x-ui.text-input id="update_password_password_confirmation" name="password_confirmation" type="password" class="mt-space-xs block w-full" autocomplete="new-password" />
+            <x-ui.input-error :messages="$errors->updatePassword->get('password_confirmation')" class="mt-space-xs" />
         </div>
 
         <div class="flex items-center gap-space-sm">
-            <x-primary-button>{{ __('Simpan') }}</x-primary-button>
+            <x-ui.primary-button>{{ __('Simpan') }}</x-ui.primary-button>
 
             @if (session('status') === 'password-updated')
                 <p

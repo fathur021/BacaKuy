@@ -1,13 +1,16 @@
-<?php // Tag pembuka PHP, wajib di setiap file PHP
+<?php
+
+// Tag pembuka PHP, wajib di setiap file PHP
 
 // Namespace = "alamat lengkap" file ini di dalam project Laravel.
+
 namespace App\Models;
 
 // Import kelas dasar Model. Semua model harus turunan (extends) dari ini.
 use Illuminate\Database\Eloquent\Model;
-
 // Import HasMany = jenis relasi "satu kategori punya banyak post".
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 // Deklarasi class Category yang mewarisi Model bawaan Laravel.
 class Category extends Model
@@ -26,6 +29,17 @@ class Category extends Model
     public function posts(): HasMany
     {
         return $this->hasMany(Post::class);
+    }
+
+    /**
+     * Artikel publish terbaru yang punya gambar, dipakai sebagai sampul kanal.
+     */
+    public function latestPublishedImagePost(): HasOne
+    {
+        return $this->hasOne(Post::class)
+            ->where('status', 'publish')
+            ->whereNotNull('image')
+            ->latest('published_at');
     }
 
     // Contoh pemakaian:

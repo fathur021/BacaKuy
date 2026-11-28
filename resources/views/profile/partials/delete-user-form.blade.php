@@ -9,12 +9,12 @@
         </p>
     </header>
 
-    <x-danger-button
+    <x-ui.danger-button
         x-data=""
         x-on:click.prevent="$dispatch('open-modal', 'confirm-user-deletion')"
-    >{{ __('Hapus Akun') }}</x-danger-button>
+    >{{ __('Hapus Akun') }}</x-ui.danger-button>
 
-    <x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" focusable>
+    <x-ui.modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" focusable>
         <form method="post" action="{{ route('profile.destroy') }}" class="p-space-md">
             @csrf
             @method('delete')
@@ -28,9 +28,9 @@
             </p>
 
             <div class="mt-space-md">
-                <x-input-label for="password" value="{{ __('Kata Sandi') }}" class="sr-only" />
+                <x-ui.input-label for="password" value="{{ __('Kata Sandi') }}" class="sr-only" />
 
-                <x-text-input
+                <x-ui.text-input
                     id="password"
                     name="password"
                     type="password"
@@ -38,18 +38,18 @@
                     placeholder="{{ __('Kata Sandi') }}"
                 />
 
-                <x-input-error :messages="$errors->userDeletion->get('password')" class="mt-space-xs" />
+                <x-ui.input-error :messages="$errors->userDeletion->get('password')" class="mt-space-xs" />
             </div>
 
             <div class="mt-space-md flex justify-end gap-space-xs">
-                <x-secondary-button x-on:click="$dispatch('close')">
+                <x-ui.secondary-button x-on:click="$dispatch('close')">
                     {{ __('Batal') }}
-                </x-secondary-button>
+                </x-ui.secondary-button>
 
-                <x-danger-button>
+                <x-ui.danger-button>
                     {{ __('Hapus Akun') }}
-                </x-danger-button>
+                </x-ui.danger-button>
             </div>
         </form>
-    </x-modal>
+    </x-ui.modal>
 </section>

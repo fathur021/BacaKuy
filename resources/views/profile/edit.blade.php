@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-layouts.app-layout>
     <div class="py-space-xl">
         <div class="mx-auto max-w-4xl space-y-space-lg">
             <div class="rounded bg-surface-container-lowest p-space-md shadow-sm sm:p-space-lg">
@@ -20,4 +20,4 @@
             </div>
         </div>
     </div>
-</x-app-layout>
+</x-layouts.app-layout>

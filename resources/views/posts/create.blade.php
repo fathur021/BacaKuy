@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-layouts.app-layout>
     <div class="mx-auto max-w-[1360px] space-y-space-lg">
         <section class="border-b border-surface-variant pb-space-lg">
             <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-secondary">Publikasi &bull; Tulis Artikel</span>
@@ -129,4 +129,4 @@
             </aside>
         </form>
     </div>
-</x-app-layout>
+</x-layouts.app-layout>

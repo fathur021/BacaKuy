@@ -17,6 +17,8 @@
         'cms.analytics' => ['Analisis Trafik', 'Interaksi & Tim'],
         'cms.team' => ['Manajemen Tim', 'Interaksi & Tim'],
         'cms.pages' => ['Halaman Statis', 'Sistem'],
+        'cms.pages.create' => ['Tambah Halaman', 'Sistem'],
+        'cms.pages.edit' => ['Sunting Halaman', 'Sistem'],
         'cms.settings' => ['Pengaturan Portal', 'Sistem'],
         'profile.edit' => ['Profil Akun', 'Sistem'],
     ];
@@ -49,9 +51,7 @@
             <span class="hidden lg:inline">Tulis Artikel</span>
         </a>
 
-        <button type="button" aria-label="Notifikasi" class="flex h-8 w-8 items-center justify-center rounded text-on-surface-variant transition hover:bg-surface-container hover:text-primary">
-            <span class="material-symbols-outlined text-lg">notifications</span>
-        </button>
+        <x-cms.notifications />
 
         <details class="relative">
             <summary class="flex cursor-pointer list-none items-center gap-space-xs rounded px-space-xs py-space-xs transition hover:bg-surface-container">

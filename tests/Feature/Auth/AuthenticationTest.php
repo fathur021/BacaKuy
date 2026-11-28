@@ -5,7 +5,7 @@ use App\Models\User;
 test('login screen can be rendered', function () {
     $response = $this->get('/login');
 
-    $response->assertStatus(200);
+    $response->assertSuccessful();
 });
 
 test('users can authenticate using the login screen', function () {
@@ -13,6 +13,18 @@ test('users can authenticate using the login screen', function () {
 
     $response = $this->post('/login', [
         'email' => $user->email,
+        'password' => 'password',
+    ]);
+
+    $this->assertAuthenticated();
+    $response->assertRedirect('/');
+});
+
+test('admin diarahkan ke dashboard setelah login', function () {
+    $admin = User::factory()->admin()->create();
+
+    $response = $this->post('/login', [
+        'email' => $admin->email,
         'password' => 'password',
     ]);
 

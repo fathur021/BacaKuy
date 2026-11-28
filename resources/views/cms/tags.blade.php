@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-layouts.app-layout>
     @php
         $trendingCount = $tags->filter(fn ($tag) => $tag['status'] === 'Trending')->count();
         $totalArticles = $tags->sum('articles');
@@ -12,13 +12,13 @@
                     Publikasi / Tagar
                 </p>
                 <h1 class="font-headline text-3xl font-bold text-primary">Peta Tagar Redaksi</h1>
-                <p class="mt-space-xs text-xs text-on-surface-variant">Pantau topik yang paling sering dipakai dan jumlah pembaca setiap label.</p>
+                <p class="mt-space-xs text-xs text-on-surface-variant">Pantau label kategori yang paling sering dipakai artikel dan tanggapan pembacanya.</p>
             </div>
 
-            <button type="button" class="flex items-center gap-space-xs rounded bg-secondary px-space-md py-space-sm text-[11px] font-bold uppercase tracking-wider text-on-secondary transition hover:bg-secondary-container hover:text-on-secondary-container">
+            <a href="{{ route('categories.create') }}" class="flex items-center gap-space-xs rounded bg-secondary px-space-md py-space-sm text-[11px] font-bold uppercase tracking-wider text-on-secondary transition hover:bg-secondary-container hover:text-on-secondary-container">
                 <span class="material-symbols-outlined text-base">add</span>
                 Tambah Tagar
-            </button>
+            </a>
         </div>
 
         <div class="mb-space-lg grid grid-cols-1 gap-space-md sm:grid-cols-3">
@@ -53,7 +53,7 @@
                             <th class="px-space-md py-space-sm">Slug</th>
                             <th class="px-space-md py-space-sm">Status</th>
                             <th class="px-space-md py-space-sm">Artikel</th>
-                            <th class="px-space-md py-space-sm">Tayangan</th>
+                            <th class="px-space-md py-space-sm">Tanggapan</th>
                             <th class="px-space-md py-space-sm">Aksi</th>
                         </tr>
                     </thead>
@@ -70,9 +70,9 @@
                                     </span>
                                 </td>
                                 <td class="px-space-md py-space-sm font-headline text-sm font-bold text-primary">{{ $tag['articles'] }}</td>
-                                <td class="px-space-md py-space-sm text-on-surface-variant">{{ $tag['views'] }}</td>
+                                <td class="px-space-md py-space-sm text-on-surface-variant">{{ $tag['responses'] }}</td>
                                 <td class="px-space-md py-space-sm">
-                                    <button type="button" class="rounded bg-surface-container px-space-sm py-space-xs text-[10px] font-bold uppercase tracking-wider text-primary transition hover:bg-surface-container-high">Kelola</button>
+                                    <a href="{{ route('categories.edit', $tag['category']) }}" class="rounded bg-surface-container px-space-sm py-space-xs text-[10px] font-bold uppercase tracking-wider text-primary transition hover:bg-surface-container-high">Kelola</a>
                                 </td>
                             </tr>
                         @empty
@@ -87,4 +87,4 @@
             </div>
         </div>
     </div>
-</x-app-layout>
+</x-layouts.app-layout>

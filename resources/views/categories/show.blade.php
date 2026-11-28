@@ -1,4 +1,4 @@
-<x-public-layout :title="$category->name">
+<x-layouts.public-layout :title="$category->name">
 
     @php
         $fallbackImages = [
@@ -67,7 +67,7 @@
                             </p>
                             <div class="mt-space-md flex items-center justify-between border-t border-surface-variant pt-space-xs">
                                 <span class="truncate text-[10px] uppercase tracking-wider text-outline">
-                                    {{ $post->user?->name ?? 'Tim BacaKuy' }}
+                                    {{ $post->user?->name ?? config('app.name', 'BacaKuy') }}
                                 </span>
                                 <span class="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-secondary">
                                     Baca
@@ -81,4 +81,4 @@
         @endif
     </section>
 
-</x-public-layout>
+</x-layouts.public-layout>

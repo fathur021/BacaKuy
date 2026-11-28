@@ -1,7 +1,7 @@
 <aside class="sticky top-0 flex h-screen w-60 shrink-0 flex-col justify-between bg-primary text-white">
     <div class="overflow-y-auto px-4 py-5">
         <a href="{{ url('/') }}" class="flex items-center gap-space-sm px-2">
-            <x-book-logo class="h-7 w-7 text-on-primary" />
+            <x-ui.book-logo class="h-7 w-7 text-on-primary" />
             <span class="flex flex-col">
                 <span class="font-headline text-lg font-bold leading-none">BacaKuy</span>
                 <span class="mt-1 text-[9px] uppercase tracking-widest text-on-primary-container">Redaksi CMS</span>

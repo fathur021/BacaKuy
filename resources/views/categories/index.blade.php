@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-layouts.app-layout>
     <div class="mx-auto max-w-[1360px] space-y-space-lg">
         <section class="flex flex-col justify-between gap-space-md border-b border-surface-variant pb-space-lg lg:flex-row lg:items-end">
             <div>
@@ -13,12 +13,6 @@
                 Tambah Kategori
             </a>
         </section>
-
-        @if (session('success'))
-            <div class="border-l-2 border-secondary bg-surface-container px-space-md py-space-sm text-xs font-semibold text-on-surface">
-                {{ session('success') }}
-            </div>
-        @endif
 
         <section class="overflow-hidden rounded border border-surface-variant bg-surface-container-lowest shadow-sm">
             <div class="flex items-center justify-between border-b border-surface-variant bg-surface-container px-space-md py-space-sm">
@@ -83,4 +77,4 @@
             @endif
         </section>
     </div>
-</x-app-layout>
+</x-layouts.app-layout>

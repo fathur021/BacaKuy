@@ -1,4 +1,4 @@
-<x-public-layout :title="'Pencarian — BacaKuy'" :categories="$categories">
+<x-layouts.public-layout :title="'Pencarian — BacaKuy'" :categories="$categories">
 
     @php
         $fallbackImages = [
@@ -88,7 +88,7 @@
                                     Oleh {{ $post->user->name }}
                                 </a>
                             @else
-                                <span>Oleh Tim BacaKuy</span>
+                                <span>Oleh {{ $post->user?->name ?? config('app.name', 'BacaKuy') }}</span>
                             @endif
                             <span>&bull;</span>
                             <a href="{{ route('articles.show', $post) }}" class="flex items-center gap-1 font-bold text-secondary hover:underline">
@@ -121,4 +121,4 @@
         @endif
     </section>
 
-</x-public-layout>
+</x-layouts.public-layout>

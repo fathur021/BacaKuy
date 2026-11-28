@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-layouts.app-layout>
     <div class="mx-auto w-full max-w-[1400px]">
         <div class="mb-space-lg flex flex-wrap items-end justify-between gap-space-md">
             <div>
@@ -9,21 +9,7 @@
                 <h1 class="font-headline text-3xl font-bold text-primary">Antrean Review Redaksi</h1>
                 <p class="mt-space-xs text-xs text-on-surface-variant">Periksa naskah draft dan setujui artikel yang siap tampil di portal.</p>
             </div>
-
-            <div class="flex flex-wrap gap-space-sm">
-                <button type="button" class="flex items-center gap-space-xs rounded bg-surface-container-lowest px-space-md py-space-sm text-[11px] font-bold uppercase tracking-wider text-on-surface shadow-sm transition hover:bg-surface-container">
-                    <span class="material-symbols-outlined text-base">filter_list</span>
-                    Filter Antrean
-                </button>
-            </div>
         </div>
-
-        @if (session('success'))
-            <div class="mb-space-md flex items-center gap-space-sm rounded bg-tertiary-fixed px-space-md py-space-sm text-xs font-semibold text-on-tertiary-fixed-variant shadow-sm">
-                <span class="material-symbols-outlined text-base">check_circle</span>
-                {{ session('success') }}
-            </div>
-        @endif
 
         <div class="mb-space-lg grid grid-cols-1 gap-space-md sm:grid-cols-3">
             <div class="rounded border-l-2 border-secondary bg-surface-container-lowest p-space-md shadow-sm">
@@ -65,7 +51,7 @@
                         @forelse ($posts as $post)
                             <tr class="border-t border-surface-variant">
                                 <td class="px-space-md py-space-sm font-semibold text-primary">{{ $post->title }}</td>
-                                <td class="px-space-md py-space-sm text-on-surface-variant">{{ $post->user?->name ?? 'Tim BacaKuy' }}</td>
+                                <td class="px-space-md py-space-sm text-on-surface-variant">{{ $post->user?->name ?? config('app.name', 'BacaKuy') }}</td>
                                 <td class="px-space-md py-space-sm text-on-surface-variant">{{ $post->category?->name ?? 'Umum' }}</td>
                                 <td class="px-space-md py-space-sm">
                                     <span class="rounded bg-surface-container px-space-xs py-0.5 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Draft</span>
@@ -114,4 +100,4 @@
             @endif
         </div>
     </div>
-</x-app-layout>
+</x-layouts.app-layout>

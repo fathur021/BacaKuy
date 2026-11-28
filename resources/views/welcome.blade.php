@@ -1,38 +1,38 @@
-<x-public-layout :title="'BacaKuy — Portal Berita Digital'" :categories="$categories">
+<x-layouts.public-layout :title="'BacaKuy — Portal Berita Digital'" :categories="$categories">
 
     @php
-        $fallbackImages = [
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuCMoH0aTOxnqEXuRjuph2avQ2X3ywRipXelfYy21WCx0k7TquJ6fcLx6sqouUcw899YQOpwsSQKUQWbSlj4i8pOmBqIC6Zvk-CAAgZ2L-tWBh70f1iYZCPMnYEQDgy6pFFXO_VZSqyDkMMERvlyPfEkGWxakyluUQB3pp0LNCxAYcLDpn64gFM7FqYD4tgb3gMjgXLjL56FTri5FPM8QVhNwMHdg_EDnb9WPsUTl7X8',
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuDD_lF4Q5QGbFUigvma9iviehO7bVYnMzq85JX9-sr4Q-Z1ICBOX9t_q_tvWXKLUEv6JpDPi7k72KY_n60x27sekl4UR8tL0Ve1CHMTIL4Onh5-5J8XFUhrAHWJ6iFR4FixqcrLMZg2O3MQou18dCazd8ql8RzfVQOiEQkyPLyNBuxL9PIeJCO-GJDP-KaOnFidLY5iqSny7ACJ2iBai_fTv66712MeWrpKcKGl4BQ7',
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuDHx_Bj9mjzRLoK932XyMEXoAsapfdVGY2nTp0yc32mNyTOS4lQ5cbuKm5ShZUGlOb0niubCtGqZkRz-nPPSMU0hAzXe2sURWdKABsUpA01tOwjv6p-mrvAFh6aSyLvw-myRQheMGzs-nSFV60lCEgOUfb6ZRxvud4ufIqzPGk0z-a4Nb4Uu30Y0bj23L953HGy3u1VIBIhh3pUxIlZfWtBCSRFpFI1uGMrHMNpk-yU',
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuCOZVi6x41Sca00_EODjcy9xcPr6VgKRACSE0z1I7IwgvJzlk8HjM0y9U5TjpHURbvmGRozhm9G23pKQRq2ychYB1htYdqQA7Lawl4c-dxamChQ_rBcpJkseSaOLq2GEa9b8PtuMWHOAYE6ehdPWy_-w-YYkOzpi6fnYRZGlnlXri2KZrMEgDmZVOqZSPlO0Mg0qoZ9oGfW1LlCGIz1aK_JAGxixrS5wg1Td550Top1',
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuB7arqmyWA6sPGU268v3g-bA9u2s_jMUajDndCi65g3pks8YHTPxiRwY__90TfvpiofkJBE3FPjOoodx_8Z5BQ47nB_MtnLIaRj-zg1JYxbiF2hlpicjbfTg7ocFrnRB0AU7XqP_xV7ye1-pNiMRV6POorfA4WldUrW0oS6dDv77LKbKzuZWABWoJD5K7WOHf-lqRkRwrPPH2X1pPouQ9rorQ9oPD0o5tCr4AoEQ3Ya',
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuAJ21sBhsuRS6X8MchXSELwb-icp2lCYJHwcMGCFGnSGNTqNzbw2SWzHLAVxjT45Ff2_xFWmrj64lOcQHJnhgJr3CNW8s9_C15RJl8pgB5tRMVXi1bn-2lPhl4qa6QnozUC1BmPCZ7jiC5yQhnbKPmP5uqdUqetAYOiJexhhNmkIB25HErN0lhA_eUCE7vgOEu1LpPjsWSYLIzH-ijoYIayohqc9CwAOWKSlc1mpNeW',
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuAInzD21FpI7FamSq_3RhU_G5rv6QWIXzRFqRxA5U35vOboxOzZ2x3hXiux6_9sMY0LJz3ewXpquEhGErfxLav_3uubpkNdyp1C3QPX1z0hk4cMT1rIs06016f6iaQ1Zw41aj2GHRY1sRCUDhMgFDKo_Amxeylp8ARpJJpGFZRfNE-UbaIms8OUsi-qD_vjCaSV2dnOGT-f-2BpqIyyCT4D6p-z6xZEWHSdiOYA7ePI',
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuDvtTJ9Rm7krI_WqxljxtDMeAI7SQvlDWp8ebO8rvvVlBFZ60qjaRysrQpV7AhHrKfiZJ4shAPc8eMaarjS9lQO6_NeiITP9nSSZY1OscVm7OvKp76Ef0w3xg6VwQ1wownmYIUZ4O_U29zQnwP_K-RYXNtKgib2BwZFd8K9iqMEHY9cRfKjGx36lVjqWNvTgv5hsQhUnyn8kOpLjWA3C5ZJpSicFrN1yyGX_oEGVuJj',
-        ];
+        $placeholder = asset('images/article-placeholder.svg');
 
-        $coverUrl = fn ($post, int $index = 0): string => $post->image
+        $coverUrl = fn ($post): string => $post->image
             ? asset('storage/' . $post->image)
-            : $fallbackImages[$index % count($fallbackImages)];
+            : $placeholder;
 
         $lead = $posts->first();
         $sideStories = $posts->slice(1, 3);
-        $followingStories = $posts->slice(4);
+        $followingStories = $posts->slice(4, 3);
+        $specialReport = $posts->slice(7)->first();
+        $editorPicks = $posts->slice(8, 2);
     @endphp
 
     {{-- ===== BERITA UTAMA ===== --}}
     <section class="mx-auto w-full max-w-[1360px] px-margin-mobile pt-space-md lg:px-margin">
         <div class="mb-space-md flex flex-wrap items-center justify-between gap-space-sm rounded bg-surface-container-low px-space-md py-space-xs">
             <div class="flex items-center gap-space-sm">
-                <span class="text-[11px] font-bold uppercase tracking-widest text-secondary">Laporan Khusus</span>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-secondary">Sorotan Utama</span>
                 <span class="text-outline-variant">&bull;</span>
-                <span class="text-xs font-medium text-on-surface-variant">Infrastruktur &amp; Poros Logistik Nasional</span>
+                <span class="text-xs font-medium text-on-surface-variant">{{ $lead?->category?->name ?? 'Seluruh Kanal' }}</span>
             </div>
             <div class="flex items-center gap-space-md text-[11px] text-on-surface-variant">
-                <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-secondary"></span> Edisi Cetak No. 14.892/XXIV</span>
-                <span class="hidden md:inline">&bull;</span>
-                <span class="hidden md:inline">Terbit 7 Hari Seminggu</span>
+                @if ($lead)
+                    <span class="flex items-center gap-1">
+                        <span class="h-2 w-2 rounded-full bg-secondary"></span>
+                        Diterbitkan {{ ($lead->published_at ?? $lead->created_at)?->locale('id')->translatedFormat('d F Y') }}
+                    </span>
+                    <span class="hidden md:inline">&bull;</span>
+                    <span class="hidden md:inline">{{ $posts->count() }} Artikel Terbaru</span>
+                @else
+                    <span>Belum ada artikel terbit</span>
+                @endif
             </div>
         </div>
 
@@ -57,11 +57,11 @@
                     </p>
 
                     <div class="flex flex-wrap items-center gap-x-space-sm gap-y-2 pb-space-md text-[11px] uppercase tracking-wider text-on-surface-variant">
-                        <span class="font-semibold text-on-surface">Oleh Tim BacaKuy</span>
+                        <span class="font-semibold text-on-surface">Oleh {{ $lead->user?->name ?? config('app.name', 'BacaKuy') }}</span>
                         <span>&bull;</span>
-                        <span class="font-bold text-secondary">{{ $lead->published_at?->format('d M Y') ?? $lead->created_at?->format('d M Y') }}</span>
+                        <span class="font-bold text-secondary">{{ ($lead->published_at ?? $lead->created_at)?->locale('id')->translatedFormat('d F Y') }}</span>
                         <span>&bull;</span>
-                        <span>6 Min Baca</span>
+                        <span>{{ $lead->readingMinutes() }} Min Baca</span>
                     </div>
 
                     <a href="{{ route('articles.show', $lead) }}" class="mb-space-sm block overflow-hidden rounded bg-surface-container">
@@ -72,18 +72,6 @@
                         {{ Str::limit(strip_tags($lead->content), 180) }}
                     </p>
 
-                    <div class="mb-space-md rounded bg-surface-container-low p-space-md shadow-sm">
-                        <h4 class="mb-space-xs flex items-center gap-space-xs text-[11px] font-bold uppercase tracking-wider text-primary">
-                            <span class="material-symbols-outlined text-lg text-secondary">fact_check</span>
-                            Poin Kunci
-                        </h4>
-                        <ul class="space-y-space-xs text-xs text-on-surface">
-                            <li class="flex items-start gap-space-xs"><span class="font-bold text-secondary">&bull;</span> Ringkasan perubahan dan dampaknya bagi pembaca.</li>
-                            <li class="flex items-start gap-space-xs"><span class="font-bold text-secondary">&bull;</span> Konteks kebijakan yang mendasari pemberitaan ini.</li>
-                            <li class="flex items-start gap-space-xs"><span class="font-bold text-secondary">&bull;</span> Langkah berikutnya yang perlu diperhatikan publik.</li>
-                        </ul>
-                    </div>
-
                     <div class="flex items-center justify-between pt-space-xs">
                         <a href="{{ route('articles.show', $lead) }}" class="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-secondary hover:underline">
                             Baca Laporan Selengkapnya
@@ -93,13 +81,13 @@
                 </article>
 
                 <aside class="space-y-space-lg lg:col-span-5">
-                    @forelse ($sideStories as $index => $story)
+                    @forelse ($sideStories as $story)
                         <article class="rounded bg-surface-container-low p-space-md shadow-sm transition hover:shadow">
                             <div class="mb-space-xs flex items-center justify-between">
                                 <span class="text-[10px] font-bold uppercase tracking-wider text-secondary">
                                     {{ $story->category?->name ?? 'Berita' }}
                                 </span>
-                                <span class="text-[10px] text-on-surface-variant">{{ $story->created_at?->diffForHumans() }}</span>
+                                <span class="text-[10px] text-on-surface-variant">{{ ($story->published_at ?? $story->created_at)?->locale('id')->diffForHumans() }}</span>
                             </div>
 
                             <h2 class="mb-space-xs font-headline text-xl leading-snug text-primary transition hover:text-primary-container">
@@ -111,14 +99,14 @@
                                     {{ Str::limit(strip_tags($story->content), 180) }}
                                 </p>
                                 <a href="{{ route('articles.show', $story) }}">
-                                    <img class="h-20 w-full rounded object-cover shadow-sm" src="{{ $coverUrl($story, $index + 1) }}" alt="{{ $story->title }}">
+                                    <img class="h-20 w-full rounded object-cover shadow-sm" src="{{ $coverUrl($story) }}" alt="{{ $story->title }}">
                                 </a>
                             </div>
 
                             <div class="flex items-center gap-space-xs pt-space-xs text-[10px] text-outline">
-                                <span>Tim BacaKuy</span>
+                                <span>{{ $story->user?->name ?? config('app.name', 'BacaKuy') }}</span>
                                 <span>&bull;</span>
-                                <span>{{ $story->created_at?->format('d M Y') }}</span>
+                                <span>{{ ($story->published_at ?? $story->created_at)?->locale('id')->translatedFormat('d F Y') }}</span>
                             </div>
                         </article>
                     @empty
@@ -162,14 +150,14 @@
                     <span class="text-[10px] uppercase tracking-wider text-outline">Pembaruan Langsung</span>
                 </div>
 
-                @forelse ($followingStories as $index => $story)
+                @forelse ($followingStories as $story)
                     <article class="flex gap-space-md rounded bg-surface-container-lowest p-space-md shadow-sm transition hover:shadow">
-                        <img class="h-28 w-28 shrink-0 rounded object-cover shadow-sm" src="{{ $coverUrl($story, $index + 3) }}" alt="{{ $story->title }}">
+                        <img class="h-28 w-28 shrink-0 rounded object-cover shadow-sm" src="{{ $coverUrl($story) }}" alt="{{ $story->title }}">
                         <div class="flex flex-col justify-between">
                             <div>
                                 <div class="mb-1 flex items-center gap-space-xs">
                                     <span class="rounded bg-surface-container px-1.5 py-0.5 text-[10px] font-semibold uppercase text-secondary">{{ $story->category?->name ?? 'Berita' }}</span>
-                                    <span class="text-[10px] text-on-surface-variant">{{ $story->created_at?->diffForHumans() }}</span>
+                                    <span class="text-[10px] text-on-surface-variant">{{ ($story->published_at ?? $story->created_at)?->locale('id')->diffForHumans() }}</span>
                                 </div>
                                 <h3 class="font-headline text-base font-bold leading-snug text-primary transition hover:text-secondary">
                                     <a href="{{ route('articles.show', $story) }}">{{ $story->title }}</a>
@@ -177,7 +165,7 @@
                             </div>
                             <p class="mt-1 line-clamp-2 text-xs text-on-surface-variant">{{ Str::limit(strip_tags($story->content), 140) }}</p>
                             <div class="mt-2 flex items-center justify-between text-[10px] text-outline">
-                                <span>{{ $story->created_at?->format('d M Y') }}</span>
+                                <span>{{ ($story->published_at ?? $story->created_at)?->locale('id')->translatedFormat('d F Y') }}</span>
                                 <span class="material-symbols-outlined text-base">bookmark_border</span>
                             </div>
                         </div>
@@ -188,20 +176,26 @@
                     </div>
                 @endforelse
 
-                <div class="rounded bg-surface-container-high p-space-md shadow-sm">
-                    <div class="mb-1 flex items-center gap-space-xs text-[10px] font-bold uppercase tracking-wider text-secondary">
-                        <span class="material-symbols-outlined text-sm">visibility</span>
-                        Laporan Investigasi Khusus
+                @if ($specialReport)
+                    <div class="rounded bg-surface-container-high p-space-md shadow-sm">
+                        <div class="mb-1 flex items-center gap-space-xs text-[10px] font-bold uppercase tracking-wider text-secondary">
+                            <span class="material-symbols-outlined text-sm">visibility</span>
+                            Laporan Investigasi Khusus
+                        </div>
+                        <h3 class="mb-space-xs font-headline text-base font-bold leading-snug text-primary">
+                            <a href="{{ route('articles.show', $specialReport) }}">{{ $specialReport->title }}</a>
+                        </h3>
+                        <p class="mb-space-sm text-xs leading-relaxed text-on-surface-variant">
+                            {{ Str::limit(strip_tags($specialReport->content), 180) }}
+                        </p>
+                        <div class="flex items-center justify-between text-[10px] text-on-surface-variant">
+                            <span>{{ $specialReport->user?->name ?? config('app.name', 'BacaKuy') }}</span>
+                            <a href="{{ route('articles.show', $specialReport) }}" class="flex items-center gap-1 font-bold text-primary hover:underline">
+                                Baca Laporan <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </a>
+                        </div>
                     </div>
-                    <h3 class="mb-space-xs font-headline text-base font-bold leading-snug text-primary">Mendalami Jejak Kebijakan Publik dari Hulu ke Hilir</h3>
-                    <p class="mb-space-sm text-xs leading-relaxed text-on-surface-variant">
-                        Serial investigasi kolaboratif BacaKuy menelusuri keputusan, dampak, dan akuntabilitasnya bagi masyarakat.
-                    </p>
-                    <div class="flex items-center justify-between text-[10px] text-on-surface-variant">
-                        <span>Tim Investigasi BacaKuy</span>
-                        <span class="flex items-center gap-1 font-bold text-primary">Baca Serial <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
-                    </div>
-                </div>
+                @endif
             </div>
 
             {{-- Pilihan redaksi --}}
@@ -214,57 +208,28 @@
                     <span class="text-[10px] uppercase tracking-wider text-outline">Analisis &amp; Esai</span>
                 </div>
 
-                <article class="rounded bg-surface-container-low p-space-lg shadow-sm">
-                    <div class="mb-space-xs text-[10px] font-bold uppercase tracking-widest text-secondary">Tajuk Rencana</div>
-                    <h3 class="mb-space-sm font-headline text-xl font-bold leading-snug text-primary">Menakar Ulang Kemandirian Fiskal Daerah di Era Transformasi Digital</h3>
-                    <blockquote class="my-space-md rounded bg-surface-container p-space-md font-headline text-base italic leading-relaxed text-primary shadow-sm">
-                        Kemandirian daerah bukan sekadar kemampuan memungut retribusi, melainkan kecakapan mengubah belanja modal menjadi produktivitas riil rakyat.
-                    </blockquote>
-                    <p class="mb-space-md text-xs leading-relaxed text-on-surface-variant">
-                        Ketimpangan pendapatan antardaerah membutuhkan sinkronisasi data yang terbuka dan bebas kepentingan elektoral.
-                    </p>
-                    <div class="flex items-center gap-space-sm">
-                        <img class="h-12 w-12 rounded object-cover shadow-sm" src="{{ $fallbackImages[6] }}" alt="Kolumnis BacaKuy">
-                        <div>
-                            <div class="text-xs font-bold text-primary">Tim Opini BacaKuy</div>
-                            <div class="text-[10px] text-on-surface-variant">Guru Besar Ekonomi Pembangunan</div>
+                @forelse ($editorPicks as $pick)
+                    <a href="{{ route('articles.show', $pick) }}" class="group block rounded bg-surface-container-low p-space-md shadow-sm transition hover:shadow">
+                        <div class="mb-space-xs flex items-center gap-space-xs text-[10px] font-bold uppercase tracking-widest text-secondary">
+                            <span class="material-symbols-outlined text-sm">article</span>
+                            {{ $loop->first ? 'Tajuk Rencana' : 'Deep Dive' }}
                         </div>
-                    </div>
-                </article>
-
-                <article class="rounded bg-surface-container-lowest p-space-md shadow-sm">
-                    <div class="mb-space-xs flex items-center gap-space-xs">
-                        <span class="rounded bg-primary px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-on-primary">Deep Dive</span>
-                        <span class="text-[10px] text-on-surface-variant">Geopolitik Pasifik</span>
-                    </div>
-                    <h3 class="mb-space-xs font-headline text-base font-bold leading-snug text-primary">Poros Maritim Pasifik Selatan dan Posisi Netralitas Aktif</h3>
-                    <p class="mb-space-sm line-clamp-3 text-xs text-on-surface-variant">
-                        Dinamika keamanan regional menuntut postur diplomasi maritim yang tegas dan berorientasi hukum internasional.
-                    </p>
-                    <div class="flex items-center justify-between text-[10px] text-outline">
-                        <span>Oleh Tim BacaKuy</span>
-                        <span class="font-bold text-secondary">Ulasan Ahli</span>
-                    </div>
-                </article>
-
-                <div class="rounded bg-surface-container-low p-space-md shadow-sm">
-                    <div class="mb-space-xs flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-primary">
-                        <span class="material-symbols-outlined text-sm text-secondary">analytics</span>
-                        Indikator Makroekonomi Pekan Ini
-                    </div>
-                    <div class="mt-space-xs grid grid-cols-2 gap-space-sm">
-                        <div class="rounded bg-surface-container-lowest p-space-xs shadow-sm">
-                            <span class="block text-[10px] text-on-surface-variant">Inflasi YoY</span>
-                            <span class="font-headline text-lg font-bold text-primary">2.28%</span>
-                            <span class="text-[10px] text-tertiary">Terkendali</span>
+                        <h3 class="mb-space-xs font-headline text-base font-bold leading-snug text-primary transition group-hover:text-secondary">
+                            {{ $pick->title }}
+                        </h3>
+                        <blockquote class="my-space-xs line-clamp-3 text-xs italic leading-relaxed text-on-surface-variant">
+                            {{ Str::limit(strip_tags($pick->content), 180) }}
+                        </blockquote>
+                        <div class="flex items-center justify-between text-[10px] text-outline">
+                            <span>{{ $pick->user?->name ?? config('app.name', 'BacaKuy') }}</span>
+                            <span>{{ $pick->category?->name ?? 'Umum' }} &bull; {{ $pick->readingMinutes() }} Min Baca</span>
                         </div>
-                        <div class="rounded bg-surface-container-lowest p-space-xs shadow-sm">
-                            <span class="block text-[10px] text-on-surface-variant">IHSG Sesi I</span>
-                            <span class="font-headline text-lg font-bold text-primary">7,741.2</span>
-                            <span class="text-[10px] text-secondary">-0.34% Koreksi</span>
-                        </div>
+                    </a>
+                @empty
+                    <div class="rounded bg-surface-container-low p-space-md text-xs text-on-surface-variant">
+                        Pilihan redaksi akan muncul setelah beberapa artikel diterbitkan.
                     </div>
-                </div>
+                @endforelse
             </div>
 
             {{-- Sidebar kanan --}}
@@ -275,7 +240,7 @@
                             <span class="material-symbols-outlined text-xl text-secondary">local_fire_department</span>
                             Terbaru
                         </h2>
-                        <span class="text-[10px] font-semibold uppercase text-outline">24 Jam</span>
+                        <span class="text-[10px] font-semibold uppercase text-outline">{{ $posts->count() }} Artikel</span>
                     </div>
                     <ol class="space-y-space-sm">
                         @forelse ($posts->take(5) as $index => $post)
@@ -283,7 +248,7 @@
                                 <span class="w-6 shrink-0 font-headline text-xl font-bold leading-none text-secondary">{{ $index + 1 }}</span>
                                 <div>
                                     <a href="{{ route('articles.show', $post) }}" class="block text-xs font-bold leading-snug text-primary hover:text-secondary">{{ $post->title }}</a>
-                                    <span class="mt-1 block text-[10px] text-on-surface-variant">{{ $post->created_at?->format('d M Y') }}</span>
+                                    <span class="mt-1 block text-[10px] text-on-surface-variant">{{ ($post->published_at ?? $post->created_at)?->locale('id')->translatedFormat('d F Y') }}</span>
                                 </div>
                             </li>
                         @empty
@@ -350,11 +315,15 @@
 
                 <div class="grid grid-cols-1 gap-space-lg sm:grid-cols-2 lg:grid-cols-4">
                     @foreach ($chunk as $category)
-                        @php $imageIndex = ($chunkIndex * 4 + $loop->index) % count($fallbackImages); @endphp
+                        @php
+                            $gambarKanal = $category->latestPublishedImagePost?->image
+                                ? asset('storage/' . $category->latestPublishedImagePost->image)
+                                : $placeholder;
+                        @endphp
                         <a href="{{ route('categories.show', $category) }}" class="group flex flex-col justify-between rounded bg-surface-container-lowest p-space-md shadow-sm transition hover:shadow">
                             <div>
                                 <div class="mb-space-sm overflow-hidden rounded">
-                                    <img class="h-36 w-full object-cover transition duration-300 group-hover:scale-105" src="{{ $fallbackImages[$imageIndex] }}" alt="{{ $category->name }}">
+                                    <img class="h-36 w-full object-cover transition duration-300 group-hover:scale-105" src="{{ $gambarKanal }}" alt="{{ $category->name }}">
                                 </div>
                                 <span class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-secondary">Kanal Berita</span>
                                 <h3 class="mb-2 font-headline text-base font-bold leading-snug text-primary group-hover:text-secondary">{{ $category->name }}</h3>
@@ -379,4 +348,4 @@
         </section>
     @endforelse
 
-</x-public-layout>
+</x-layouts.public-layout>

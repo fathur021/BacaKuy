@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-layouts.app-layout>
     <div class="mx-auto max-w-[1360px] space-y-space-lg">
         <section class="flex flex-col justify-between gap-space-md border-b border-surface-variant pb-space-lg lg:flex-row lg:items-end">
             <div>
@@ -69,4 +69,4 @@
             </aside>
         </form>
     </div>
-</x-app-layout>
+</x-layouts.app-layout>
